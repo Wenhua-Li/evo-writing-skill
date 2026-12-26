@@ -5,7 +5,7 @@ REPO="Wenhua-Li/evo-writing-skill"
 SKILL_NAME="evo-write"
 AGENT="generic"
 DEST=""
-REF="v0.6.0"
+REF="v1.0.0"
 FORCE=0
 DRY_RUN=0
 DOCTOR=0
@@ -19,7 +19,7 @@ Usage: install.sh [options]
 Options:
   --agent NAME     claude | codex | kimi | generic (default: generic)
   --dest DIR       Skills directory (overrides --agent)
-  --ref REF        Git ref or release tag to install (default: v0.6.0)
+  --ref REF        Git ref or release tag to install (default: v1.0.0)
   --force          Replace an existing evo-write installation after backup
   --dry-run        Show what would happen without changing files
   --doctor         Validate an existing installation
@@ -56,6 +56,10 @@ if [ "$DOCTOR" -eq 1 ]; then
     exit 1
   fi
   grep -q '^name: evo-write$' "$TARGET/SKILL.md"
+  if [ ! -f "$TARGET/references/core/plain-ec-prose.md" ]; then
+    echo "EvoWrite installation is missing core references at $TARGET" >&2
+    exit 1
+  fi
   echo "EvoWrite installation looks valid: $TARGET"
   exit 0
 fi
@@ -72,10 +76,12 @@ download_from_manifest() {
   echo "Downloading EvoWrite file manifest from $base_url..." >&2
   download_with_retries -o "$tmp/manifest.txt" "$base_url/install-manifest.txt"
   while IFS= read -r rel; do
+    rel="${rel%$'\r'}"
     [ -z "$rel" ] && continue
     mkdir -p "$src/$(dirname "$rel")"
     download_with_retries -o "$src/$rel" "$base_url/$rel"
   done < "$tmp/manifest.txt"
+  cp "$tmp/manifest.txt" "$src/install-manifest.txt"
   printf '%s' "$src"
 }
 
@@ -139,10 +145,16 @@ if [ -e "$TARGET" ]; then
 fi
 
 mkdir -p "$TARGET"
-if command -v rsync >/dev/null 2>&1; then
-  rsync -a --exclude '.git' --exclude 'build' --exclude 'dist' --exclude '__pycache__' "$SRC/" "$TARGET/"
+if [ -f "$SRC/install-manifest.txt" ]; then
+  while IFS= read -r rel; do
+    rel="${rel%$'\r'}"
+    [ -z "$rel" ] && continue
+    mkdir -p "$TARGET/$(dirname "$rel")"
+    cp "$SRC/$rel" "$TARGET/$rel"
+  done < "$SRC/install-manifest.txt"
 else
-  (cd "$SRC" && tar --exclude='./.git' --exclude='./build' --exclude='./dist' --exclude='./__pycache__' -cf - .) | (cd "$TARGET" && tar -xf -)
+  cp "$SRC/SKILL.md" "$TARGET/SKILL.md"
+  cp -R "$SRC/references" "$TARGET/references"
 fi
 
 grep -q '^name: evo-write$' "$TARGET/SKILL.md"

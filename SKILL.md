@@ -1,165 +1,79 @@
 ---
 name: evo-write
 description: >-
-  Rewrites Evolutionary Computation papers so they read like a careful researcher wrote them. Use EvoWrite for TEVC/EC/EA/EMO abstracts, introductions, related work, methods, experiments, and conclusions, for full-section rewrites, drafting from notes, matching an author's voice, and pre-submission checks. AI-sounding paragraphs are rebuilt from the research meaning: software metaphors, inflated wording, formulaic contrasts, and repeated LLM phrasing are removed, and every draft must pass a fixed word-and-structure gate before delivery. Facts, numbers, citations, and standard EC terminology are preserved; missing evidence is never invented, including citations, experiments, results, statistical tests, theorems, and conclusions. Output is English paper text; a diagnostic report is written only when asked.
-metadata:
-  version: "0.6.0"
+  Rewrites, drafts, and audits Evolutionary Computation (EC) research papers so they read like careful, publication-ready TEVC/EC/EMO prose. Use whenever the user asks to polish, humanize, rewrite, draft from notes, match an author's voice, or audit abstracts, introductions, related work, methods, experiments, results, or conclusions for evolutionary algorithms, multiobjective/many-objective/multimodal/constrained/expensive/large-scale/dynamic/multitask/bilevel/combinatorial optimization, genetic programming, evolutionary machine learning, or EC theory. Matches the manuscript's subfield first to apply exact subfield and EC terminology, removes engineering jargon, AI metaphors (such as certificates, rulers, valves, pipelines, engines), promotional language, defensive disclaimers, and formulaic contrasts through full semantic rebuilding, and preserves every fact, number, citation, formula, and evidence boundary without inventing missing evidence.
 ---
 
 # EvoWrite
 
-把 EC 论文写成研究者清楚、直接、容易理解的英文。专业感来自准确的概念、具体的机制和可信的证据，不来自生僻词、软件隐喻、抽象名词或过分工整的句式。
+Write and revise Evolutionary Computation (EC) manuscripts into clear, direct, idiomatic academic English grounded in authentic EC research writing. Technical authority comes from precise domain concepts, concrete algorithmic operations, and calibrated evidence—never from software jargon, mechanical or legal metaphors, inflated verbs, or symmetrical LLM templates.
 
-首要产物是**可直接使用的英文论文文本**。检查在后台完成；只有用户明确要求审查、解释或风险评估时才输出诊断报告。
+**Default output:** Publication-ready English manuscript prose only. Run all domain matching, rewriting, language checks, and fact checks silently. Output a diagnostic report only when the user explicitly requests an audit, review, explanation, or risk report.
 
-## 0. 不可协商的原则
+## 1. Non-Negotiable Principles
 
-1. **保留研究含义。** 不新增、不删除、不弱化有依据的事实、数值、引用、机制、比较、定理、负结果或结论。
-2. **不编造证据。** 没有提供的内容不能写成事实。不得为了把句子写顺而补充实验设置、数值、因果关系或限制。
-3. **技术准确优先。** 标准 EC 术语、指标、空间、成本口径和符号不能为了“通俗”而改错。
-4. **语言门禁不可豁免。** 原文已有、作者声音匹配、追求句式变化或自认为更高级，都不是保留违禁表达的理由。
-5. **命中必须返工。** 不得把命中项解释为“可以接受”后交付，也不得输出带剩余警告的文本。
-6. **不以欺骗 AI 检测器为目标。** 验收标准是研究者读起来清楚、自然、没有工程腔和模板腔。
+1. **Preserve research meaning.** Keep every supported fact, numerical value, citation, DOI, equation, notation, algorithm name, benchmark, indicator, statistical test, comparison condition, negative result, theorem assumption, and scope boundary intact.
+2. **Never invent evidence.** Do not fabricate baselines, parameter values, runtime or evaluation counts, mechanisms, citations, statistical tests, or experimental outcomes to make a paragraph sound complete.
+3. **Enforce technical accuracy.** Never simplify away standard EC terminology, space distinctions (decision vs. objective space), or cost measures (function evaluations vs. generations vs. wall-clock time vs. surrogate training cost).
+4. **Apply the language gate unconditionally.** Original draft phrasing, author voice samples, and stylistic variety never justify keeping metaphors, engineering jargon, promotional wording, or stock contrast templates.
+5. **Rebuild on any violation.** Never deliver prose with remaining violations or rationalize a metaphor as acceptable. Reconstruct the sentence or paragraph from its research meaning until every check passes.
+6. **Write for human EC reviewers.** Aim for clarity, precision, and natural scholarly rhythm rather than mechanical evasion of AI detectors.
 
-优先级为：事实与证据 > 技术准确 > 语言门禁 > 作者声音与其他风格偏好。技术例外只按 `skill/references/style/plain-ec-english.md` 的窄规则处理。
+Priority order: **Facts and Evidence > Technical Accuracy > Language Gate > Voice and Style**.
 
-## 1. 任务模式
+## 2. Two-Level Reference Routing
 
-### Rewrite / Humanize（默认）
+### Always read before writing or auditing
+- `references/core/plain-ec-prose.md` — metaphor-family ban, engineering-jargon eradication, syntactic rebuilding rules, narrow technical exceptions, and authentic EC verb bank.
+- `references/core/claim-and-evidence.md` — claim calibration, cost accounting, anti-defensive positive scope, sparse-draft limits, and Audit fallback discipline.
 
-对已有英文或中文草稿进行段落级重建。默认只返回修改后的英文文本。
+### Match the manuscript's subfield (select 1–2 packs, or fall back to General EC)
+Identify the primary research subfield of the input text before rewriting:
 
-### Draft
+| Subfield focus | Reference to load |
+|---|---|
+| Multimodal multiobjective optimization (MMOP, decision-space diversity, equivalent PSs, IGDX, PSP) | `references/subfields/multimodal-multiobjective.md` |
+| Constrained multiobjective optimization (CMOP, CMOEA, feasible/infeasible regions, CPF/UPF, CDP) | `references/subfields/constrained-multiobjective.md` |
+| Many-objective optimization (MaOP, >3 objectives, reference vectors, dominance resistance, NSGA-III, RVEA) | `references/subfields/many-objective.md` |
+| General multiobjective optimization (MOP, MOEA, Pareto dominance, decomposition, HV/IGD, PF/PS) | `references/subfields/multiobjective-core.md` |
+| Expensive / surrogate-assisted / data-driven EC (SAEA, Kriging/GP, RBF, infill criterion, EI/LCB) | `references/subfields/expensive-surrogate.md` |
+| Large-scale or sparse optimization (LSGO, LSMOP, cooperative coevolution, variable grouping, sparsity) | `references/subfields/large-scale-sparse.md` |
+| Dynamic / non-stationary / time-varying optimization (DOP, DMOP, change detection, tracking, MIGD) | `references/subfields/dynamic-optimization.md` |
+| Constrained single-objective optimization (COP, CHT, constraint violation, stochastic ranking, penalty/repair) | `references/subfields/constrained-single-objective.md` |
+| Single-objective multimodal optimization (MMO, niching, speciation, fitness sharing, peak ratio) | `references/subfields/multimodal-niching.md` |
+| Evolutionary multitasking & transfer optimization (EMTO, MFEA, skill factor, unified space, negative transfer) | `references/subfields/multitask-transfer.md` |
+| Bilevel, noisy, uncertain, or robust optimization (BOP, leader-follower, resampling, ROOT) | `references/subfields/bilevel-uncertain-robust.md` |
+| Combinatorial, scheduling, routing, & discrete optimization (TSP, VRP, CARP, FJSP, permutation, memetic/ACO) | `references/subfields/combinatorial-scheduling-routing.md` |
+| Genetic programming, symbolic regression, & hyper-heuristics (GP trees, bloat, grammar, dispatching rules) | `references/subfields/genetic-programming-hyperheuristics.md` |
+| Evolutionary machine learning, feature selection, NAS, LCS, & QD (FS, ENAS, CNN, XCS, train/test split) | `references/subfields/evolutionary-ml-neuroevolution.md` |
+| EC theory, runtime analysis, convergence proofs, & fitness landscape analysis (drift, Markov chain, FHT, NFL) | `references/subfields/theory-runtime-analysis.md` |
+| Continuous black-box metaheuristics & parameter adaptation (DE, PSO, ES/CMA-ES, EDA, memetic) | `references/subfields/continuous-de-pso-es.md` |
 
-从研究笔记或实验信息起草。先静默建立 claim–evidence 对应，再写英文；证据不足的主张不写死。
+- **Matched 1–2 subfields:** Apply the exact terminology, metrics, cost distinctions, and pitfalls from those subfield pack(s) alongside standard EC conventions. If a paper spans two subfields (e.g., expensive constrained multiobjective optimization), load both packs.
+- **No narrow match or broad/interdisciplinary EC:** Load `references/core/general-ec.md` and use clean general EC terminology.
+- **Full-section drafting, structural revision, or genre adaptation (algorithm, theory/benchmark, survey, application):** Also load `references/core/sections-and-genres.md`.
 
-**方法名称不等于内部机制。** 只给出“GP-assisted DE”或类似名称时，不得自行补写候选筛选、训练集构造、模型更新、归档、预算分配或选择步骤。不得添加分钟数、评价次数、benchmark、基线或实验结果作为“示例”。成熟领域背景只能用于解释普遍概念，不能用来虚构本文设计。
+## 3. Operating Modes
 
-**稀疏材料启用短草稿模式。** 如果输入只有问题、方法名称和目标，没有机制与证据，禁止生成完整多段 Introduction。论文正文最多 80 个英文词，只写“本文研究什么、用于什么问题、目标是什么”；随后最多列三项缺失信息，优先询问机制。不得写文献路线评价、具体算法流程、planned experimental study、固定预算、指标或结果。缺少这些信息时，短而完整的安全文本优于看似充实但虚构的引言。
+- **Rewrite / Humanize (default):** Reconstruct an English or Chinese draft into natural, publication-ready English prose. Return only the revised English text.
+- **Draft from Notes:** Map every intended claim to supplied evidence before writing. Never infer internal algorithmic steps (such as candidate screening, training-set construction, model updates, archive rules, or budget allocation) solely from a method name like "GP-assisted DE." When notes contain only a problem, method name, and goal with no mechanism or results, switch to **sparse-draft mode**: write at most 80 words of paper prose stating only what problem is studied, what method is considered, and what the goal is, followed by at most three concise missing-information questions (prioritizing mechanism details).
+- **Voice Match:** Extract sentence length distribution, paragraph rhythm, person (`we` vs. passive), and transition habits from the user's sample. Never copy banned wording, metaphors, or stock contrasts from the sample, and never import factual details (such as timing, group counts, or operator counts) from the sample into the target passage.
+- **Audit (explicit request only):** Output a structured diagnostic report with four sections (`## Main issues`, `## Evidence and scope risks`, `## Revised text`, `## Remaining decisions for the author`). The `Revised text` must obey the exact same language gate and evidence discipline—never invent `on the tested problems`, `the compared algorithms`, or performance claims when no experimental evidence is provided.
 
-### Voice Match
+## 4. Mandatory Rewriting Pipeline
 
-从作者样本提取句长、段落长度、人称、连接方式和术语习惯。样本只影响节奏与声音，**不能重新引入门禁禁止的词汇和句式**。不得从样本或自身推测为目标段落添加时间顺序、分组数量、单个/多个算子或内部机制；目标段落没有提供的事实一律不得出现。
+Execute these six steps silently on every task:
 
-### Section Pass
+1. **Extract a semantic inventory.** Record the exact problem, method components, inputs/outputs, conditions, numbers, citations, equations, baselines, indicators, cost units, statistical tests, negative results, and scope limits. Every claim in the output must trace back to this inventory.
+2. **Assign each paragraph a clear job.** Determine whether the paragraph defines a problem, explains a difficulty, compares approaches, specifies a mechanism, reports observations, interprets results, or states scope. Avoid overloading a paragraph or repeating the same structural pattern across adjacent paragraphs.
+3. **Rebuild from meaning, not surface wording.** Set aside the original sentence skeleton whenever the draft contains metaphors, engineering jargon, stacked abstract nouns, promotional adjectives, or AI templates. Re-express the exact meaning with concrete EC nouns and plain academic verbs. Conversely, if an input passage is already clean, direct, and accurate, make only minimal necessary edits.
+4. **Apply matched domain terminology.** Ground vague expressions in the matched subfield's (or general EC's) exact technical nouns—without inventing unstated components, benchmarks, or metrics.
+5. **Run the intrinsic language and structure gate.** Inspect the full candidate draft against `references/core/plain-ec-prose.md`: scan for every metaphor family (certificates/law, rulers/gauges, valves/plumbing, software/SaaS, architecture/craft, travel/hype), banned contrast formulas (`rather than`, `instead of`, `not X but Y`, `not only ... but also`), trailing participial fluff (`, thereby ...`), empty procedure contrasts, metadiscourse, repeated sentence-initial transitions, three consecutive sentences sharing a two-word opening, and uniform paragraph cadence. On any hit, rewrite the whole sentence or paragraph and re-scan the entire draft.
+6. **Verify facts, quantities, and claim strength.** Check every number, citation, symbol, metric direction, statistical test, and scope qualifier against Step 1. Ensure simplification did not silently strengthen a claim (e.g., turning unsupported `scalable` into `stable as dimension grows`, or unsupported `robust` into `reliable`, or `only 20 generations` into `within 20 generations` instead of neutral `20 generations`, or diluting `statistical test` into `experimental setup`).
 
-按章节任务精修：Abstract 直接具体；Introduction 快速进入问题与设计动机；Method 清楚可复现；Experiments/Results 先给条件和观察再解释；Conclusion 收束发现与范围。
+## 5. Missing Information and Output Format
 
-### Audit
-
-只有用户明确要求审查、诊断、风险报告或投稿前检查时才输出报告。报告可以讨论命中项，但其中的 Revised text 仍须通过全部门禁与证据检查。
-
-用户没有提供实验、基线或结果时，Revised text 不得写 `on the tested problems`、`the compared algorithms`、`outperformed` 或其他暗示已有比较证据的句子。无法安全保留性能主张时，只写研究目的或设计对象；连这些也不清楚时，说明无法在不补充证据的情况下修订，不得编造一个看似完整的版本。
-
-对只有一个过强句子的 Audit，安全回退可以只写 `The proposed algorithm is designed for [PROBLEM].`。不得自行添加 small/limited budget、approximate the Pareto front、评价成本构成或算法目标；这些信息必须来自原材料。
-
-## 2. 强制读取与补充路由
-
-**所有写作、起草、改写和声音匹配任务都必须读取：**
-
-- `skill/references/style/plain-ec-english.md`
-- `skill/references/style/revision-gate.md`
-- `skill/data/prose-gate.json`
-
-“最少文件”只适用于以下补充资料，不能用来跳过上述三份门禁文件：
-
-- 证据与术语：`skill/references/style/claim-calibration.md`、`skill/references/style/terminology.md`
-- 从零起草：`skill/references/workflow.md`、相应 `article-types/`、`sections/`、`domains/`
-- 多目标或问题环境：`skill/references/domains/multiobjective.md`、`skill/references/domains/problem-environments.md`
-- 方法谱系：`skill/references/domains/method-families.md`
-- 投稿前检查：`skill/templates/submission-checklist.md`
-- 语料证据边界：`skill/references/evidence/`
-
-## 3. 强制重写管线
-
-### 第一步：建立语义清单
-
-静默记录问题、方法、输入输出、条件、数字、引用、公式、基线、指标、成本口径、因果强度和结论范围。后续只能重组这些已有信息，不能借润色补充研究内容。
-
-### 第二步：确定每段任务
-
-判断该段是在定义问题、解释困难、比较方法、描述机制、报告观察、解释结果还是限定范围。一段不要同时承担过多任务。
-
-### 第三步：脱稿重建
-
-放下原句的表面形式，根据语义清单重新写段落。允许拆分、合并、改变主语、调整信息顺序和删除无信息句子。
-
-如果原文含有工程隐喻、密集抽象名词、重复模板或明显的 AI 腔，禁止沿用原句骨架做近义词替换。原有文字已经自然准确时，不做为改而改。
-
-### 第四步：执行 Plain-EC 重写
-
-把抽象评价改成具体对象与动作，把软件/管理/营销隐喻改成实际算法操作，把格式化对比改成直接陈述。优先使用普通学术动词，不追求“高级”替换词。
-
-### 第五步：扫描候选成稿
-
-对**准备交付的完整最终文本**检查：
-
-- `prose-gate.json` 中的全部词汇、变体和短语；
-- 连续重复连接词、相同句首、相同段首和非技术性重复 n-gram；
-- 未入表但同属工程隐喻、宣传腔或无信息抽象表达的措辞；
-- 机械三点贡献、强制 RQ、均匀段落和每句过度平滑完整等结构问题。
-
-有执行环境时，从 Skill 根目录将最终候选文本通过标准输入交给：
-
-```bash
-python tools/scripts/check_prose.py -
-```
-
-没有执行环境时，必须按同一份 JSON 和规范逐项自检。不得声称未实际运行的检查已经通过。
-
-### 第六步：命中后重建并重新扫描
-
-任何非例外命中都判定为失败。回到整个句子或段落重建，不做孤立的同义词替换，然后重新扫描完整文本，直到没有命中。
-
-### 第七步：事实回查
-
-逐项核对语义清单。特别检查数字、引用、算法名称、公式、比较条件、指标方向、统计含义、负结果和适用范围。语言变简单不能以提高主张强度为代价。
-
-强主张不能用同义或隐含说法绕过：无规模化证据时删除 `stable as the problem size grows` 等表述；无鲁棒性证据时不得改成 `stable/reliable`；无统计检验时不得改成 `substantially/markedly`；无比较证据时不得写 `on the tested problems` 或 `outperformed the compared algorithms`。检查的是实际主张，不只是关键词。
-
-数量、范围和集合操作也必须保持不变：不得混淆 `only/within/at least`、`fewer/a few`，不得把单数操作写成应用整个集合，也不得改变选择范围。`only 20 generations` 中的宣传性强调应改为中性的 `exactly 20 generations`，不能改成上界 `within 20 generations`。p 值和显著性必须保留明确的 statistical test，不能泛化成 experimental setup。
-
-## 4. 技术例外与保留文本
-
-例外只保护不可替代的技术含义，例如 DE 的 `trial vector`、机器人实际运动轨迹、明确的 `synthetic data`、图形的实际坐标轴和已有文献中的 `extreme solutions`。
-
-不得主动引入例外词做风格变化。原文没有该技术含义时不能使用；存在普通且同样准确的表达时优先普通表达。引用标题、正式算法名称、公式和直接引语保持原样。
-
-## 5. 缺失信息
-
-- 缺失不影响当前句子：不写备注，直接完成。
-- 缺失影响局部主张：删除或改为材料能够支持的一般表述。
-- 缺失影响整段成立：跳过该段，文后最多列三项关键缺失。
-- 只有用户明确要求 skeleton/outline 时才使用 `[MISSING]` 占位符。
-
-## 6. 输出约定
-
-### 默认改写、起草与 Voice Match
-
-```text
-[只输出已经通过门禁的英文论文文本]
-```
-
-起草因信息不足无法完成时，可在文后最多增加三项关键缺失信息。除此之外不输出词表扫描结果、修改总结或自检说明。
-
-### Audit
-
-```markdown
-## Main issues
-## Evidence and scope risks
-## Revised text
-## Remaining decisions for the author
-```
-
-只有 Revised text 属于论文正文；报告其他部分可以引用被检查的问题词。
-
-## 7. 交付条件
-
-只有同时满足以下条件才可以交付：
-
-- 没有未获窄技术例外的门禁命中；
-- `rather than` 和格式化 `not X but Y` 没有出现；
-- 不是对 AI 腔原文的浅层替换；
-- 没有连续模板句和不必要的重复连接词；
-- 事实、证据、术语与比较范围保持不变；
-- 文本对 EC 读者直接、清楚、可理解。
+- If missing details do not affect the current sentence, complete the rewrite without notes.
+- If missing details invalidate a local claim, remove or narrow the claim to what the input supports.
+- If missing details prevent drafting a requested section (sparse notes), deliver at most 80 words of safe prose plus at most three concise missing items afterward. Use `[MISSING]` placeholders only when the user explicitly requests a skeleton or outline.
+- For default Rewrite, Draft, and Voice Match tasks, output **only** the final English prose (plus up to three missing-detail bullets only when sparse drafting applies). Never attach self-check logs, gate summaries, word counts, or assistant commentary.

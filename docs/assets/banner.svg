@@ -50,21 +50,21 @@
   </g>
 
   <g transform="translate(112 78)">
-    <rect x="0" y="0" width="164" height="42" rx="21" fill="url(#glass)" stroke="#67e8f9" stroke-opacity=".28"/>
+    <rect x="0" y="0" width="236" height="42" rx="21" fill="url(#glass)" stroke="#67e8f9" stroke-opacity=".28"/>
     <circle cx="25" cy="21" r="7" fill="#5eead4"/>
-    <text x="43" y="29" fill="#bae6fd" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="650">v0.5.0 · Agent Skill</text>
+    <text x="43" y="29" fill="#bae6fd" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="650">v1.0.0 · Agent Skill</text>
     <text x="0" y="132" fill="#f8fafc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="96" font-weight="760" letter-spacing="-2">EvoWrite</text>
-    <text x="2" y="204" fill="#bae6fd" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="35" font-weight="500">Natural writing for Evolutionary Computation papers</text>
-    <text x="2" y="257" fill="#94a3b8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24">Evidence-aware rewriting without defensive or AI-sounding prose</text>
+    <text x="2" y="204" fill="#bae6fd" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="34" font-weight="500">Subfield-aware writing for Evolutionary Computation papers</text>
+    <text x="2" y="257" fill="#94a3b8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24">Grounded in 1997–2023 IEEE TEVC · Plain prose · Evidence intact</text>
   </g>
 
   <g transform="translate(112 382)">
-    <rect width="752" height="58" rx="18" fill="url(#glass)" stroke="#f8fafc" stroke-opacity=".10"/>
+    <rect width="768" height="58" rx="18" fill="url(#glass)" stroke="#f8fafc" stroke-opacity=".10"/>
     <g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="620">
-      <text x="26" y="37" fill="#5eead4">TEVC-informed</text>
-      <text x="176" y="37" fill="#e2e8f0">Anti-AI tells</text>
-      <text x="318" y="37" fill="#e2e8f0">Anti-defensive writing</text>
-      <text x="563" y="37" fill="#e2e8f0">Voice matching</text>
+      <text x="26" y="37" fill="#5eead4">1997–2023 TEVC</text>
+      <text x="208" y="37" fill="#e2e8f0">16 Subfield Packs</text>
+      <text x="402" y="37" fill="#e2e8f0">Zero Metaphors</text>
+      <text x="576" y="37" fill="#e2e8f0">Evidence-Faithful</text>
     </g>
   </g>
 </svg>

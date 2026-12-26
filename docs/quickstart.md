@@ -8,7 +8,7 @@ Recommended:
 npx skills add Wenhua-Li/evo-writing-skill
 ```
 
-Installer:
+Bash installer:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Wenhua-Li/evo-writing-skill/main/install.sh | bash
@@ -20,40 +20,32 @@ Windows PowerShell:
 iwr https://raw.githubusercontent.com/Wenhua-Li/evo-writing-skill/main/install.ps1 | iex
 ```
 
-Manual:
+Manual install:
 
-```text
+```bash
 git clone https://github.com/Wenhua-Li/evo-writing-skill.git
 ```
 
-Copy the repository directory into your agent's skills directory as `evo-write/`.
+Copy `SKILL.md` and `references/` into your agent's skills directory as `evo-write/`.
 
 ## 2. First rewrite
 
 ```text
-Use evo-write. Rewrite this abstract to remove AI tells and defensive writing.
+Use evo-write. Rewrite this abstract to remove AI phrasing, metaphors, and engineering jargon.
 Return only the revised English.
 ```
 
-What you should get back:
+What you get back:
 
-- the revised text, with no diagnostic report attached;
-- no invented evidence;
-- no blocked wording or formulaic contrasts;
-- real paragraph rebuilding when light editing is not enough;
-- each necessary scope statement kept once.
+- revised English paper text with no unrequested diagnostic commentary;
+- exact subfield terminology matched to your manuscript's EC area (or clean General EC fallback);
+- full paragraph rebuilding whenever surface polishing would leave AI syntax intact;
+- zero engineering jargon, figurative metaphors (certificates, rulers, valves, pipelines, engines), or stock contrasts (`rather than`, `not X but Y`);
+- every supported number, citation, formula, and necessary scope statement preserved.
 
-## 3. The language gate
+## 3. Subfield-first routing
 
-EvoWrite reads `skill/references/style/plain-ec-english.md`, `skill/references/style/revision-gate.md`, and `skill/data/prose-gate.json` for every writing task. A blocked expression means the text goes back for another rewrite before delivery.
-
-To run the checker yourself, pass the complete candidate text through standard input:
-
-```bash
-python tools/scripts/check_prose.py -
-```
-
-Use `--json` for structured findings. The process returns 0 for accepted text and 1 when any rule is violated. Narrow technical exceptions, such as the DE term `trial vector`, are defined in the JSON file.
+For every task, EvoWrite loads `references/core/plain-ec-prose.md` and `references/core/claim-and-evidence.md`, then matches your text to 1–2 of the 16 subfield packs under `references/subfields/` (such as `multimodal-multiobjective.md`, `constrained-multiobjective.md`, `expensive-surrogate.md`, or `large-scale-sparse.md`). If the text spans general or interdisciplinary EC, it falls back to `references/core/general-ec.md`.
 
 ## 4. Draft from notes
 
@@ -65,24 +57,24 @@ Use evo-write. Draft an introduction from these notes:
 Do not invent baselines or numerical results.
 ```
 
-If key information is missing, EvoWrite writes only what the notes support and lists at most three missing details after the draft.
+When notes are sparse (problem, method name, and goal only), EvoWrite writes at most 80 words of safe prose and lists at most three missing details afterward, prioritizing mechanism details.
 
 ## 5. Voice matching
 
 ```text
-Use evo-write. Match the rhythm and terminology of this author sample:
+Use evo-write. Match the rhythm and directness of this author sample:
 [paste 2–3 paragraphs]
 
 Now rewrite this passage in the same voice:
 [paste target text]
 ```
 
-Voice matching cannot bring back wording the gate blocks.
+Voice matching adapts sentence cadence and person without copying banned metaphors or importing facts from the sample.
 
-## 6. Audit
+## 6. Audit mode
 
 ```text
-Use evo-write in Audit mode. Check this paragraph for unsupported `significance`, `robustness`, `scalability`, `efficiency`, and `optimality` claims.
+Use evo-write in Audit mode. Review this section for unsupported significance, robustness, scalability, efficiency, and optimality claims.
 ```
 
-Audit returns a report because you asked for one; ordinary rewriting returns only the text. The Revised text inside an Audit report must pass the same gate.
+Audit returns a four-part diagnostic report only when requested. The `Revised text` inside an Audit report obeys the same language gate and evidence boundaries.

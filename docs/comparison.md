@@ -1,89 +1,42 @@
 # Why not just use a generic humanizer?
 
-Generic humanizers are useful, and many EC papers need more than they check.
+Generic humanizers smooth surface phrasing, yet EC manuscripts require subfield-level technical precision, strict cost accounting, and complete removal of engineering and administrative metaphors.
 
 ## The short answer
 
-Use a generic humanizer when the only problem is that the text sounds machine-generated.
+Use a generic humanizer when the only problem is stiff general prose.
 
-Use EvoWrite when the text also has to respect EC evidence, terminology, and cost accounting.
+Use EvoWrite when the manuscript must also respect Evolutionary Computation terminology, subfield conventions, cost measures, and evidence boundaries.
 
-## What generic humanizers usually miss
+## What generic humanizers miss in EC papers
 
-### 1. Cost claims
+### 1. Subfield terminology and spatial boundaries
 
-A generic editor may keep:
+A generic editor rarely catches `Pareto front diversity in the decision space`, confuses `MMO` (`Peak Ratio`) with `MMOP` (`IGDX`/`PSP`), or blurs `CPF` and `UPF` in constrained multiobjective optimization. EvoWrite matches the manuscript to 16 TEVC subfield packs before rewriting—and falls back to General EC when a paper is broad or interdisciplinary.
 
-> The algorithm is highly efficient.
+### 2. Figurative metaphors and software jargon
 
-EvoWrite asks which cost measure supports the claim:
+Generic rewriters frequently replace one AI cliché with another—swapping `certified` for `certificate`, `pipeline` for `valve`, or `metric` for `yardstick`. EvoWrite bans entire figurative families (certificates/law, rulers/gauges, valves/plumbing, SaaS jargon, travel/craft clichés) and maps them back to concrete EC nouns and verbs.
 
-- exact function evaluations;
-- generations;
-- wall-clock runtime;
-- surrogate model training time;
-- memory;
-- implementation complexity.
+### 3. Six distinct cost measures
 
-### 2. Multiobjective claims
+A generic editor may keep `The algorithm is highly efficient because it converges in only 20 generations.` EvoWrite separates exact function evaluations (`FEs`), generations, wall-clock runtime, surrogate/model overhead, memory footprint, and asymptotic complexity.
 
-A generic editor may keep:
+### 4. Claim-evidence alignment
 
-> The algorithm improves both convergence and diversity.
+EvoWrite checks whether `statistically significant` has a named test, `optimal` has a guarantee, `robust` has a perturbation model, `scalable` has a tested dimension/budget range, and `efficient` has an explicit cost unit—and blocks paraphrases that smuggle unsupported claims back in.
 
-EvoWrite checks whether the manuscript actually measures both, and whether it mixes up objective-space diversity with decision-space diversity.
+### 5. Positive scope over defensive disclaimers
 
-### 3. Constraint claims
+EvoWrite replaces repeated apologies (`We do not claim universal superiority...`) with one direct statement of experimental or theoretical scope in the section where reviewers expect it.
 
-A generic editor may smooth a results paragraph without noticing that it reports objective values yet says nothing about feasibility or constraint violation.
+## Compared with general references
 
-### 4. Expensive optimization claims
-
-A generic editor may treat surrogate-assisted optimization as ordinary EA writing. EvoWrite checks the real evaluation budget, the model-management strategy, and the modeling overhead.
-
-### 5. Defensive academic framing
-
-Generic AI-tell removal does not always tell a necessary scientific boundary from a defensive disclaimer. EvoWrite removes repeated disclaimers and keeps the validity-relevant scope once, in the section where it belongs.
-
-## Compared with Humanizer
-
-[blader/humanizer](https://github.com/blader/humanizer) is the strongest general-purpose reference point, with an excellent structural taxonomy of AI-sounding prose.
-
-EvoWrite adapts that idea for EC papers and adds:
-
-- EC-specific AI tells;
-- rewriting of defensive academic framing;
-- cost and evidence calibration;
-- guidance for constrained, dynamic, expensive, large-scale, multimodal, and multiobjective settings;
-- per-section guidance for algorithm, theory, benchmark, survey, and application papers;
-- optional voice profiles for EC paper genres.
-
-## Compared with Anti-Defensive Writing
-
-[Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) draws the line between necessary scope and unnecessary disclaimers.
-
-EvoWrite follows the same principle and applies it to EC claims:
-
-- `robustness` needs a perturbation model;
-- `scalability` needs a dimension and a budget;
-- efficiency needs a cost measure;
-- significance needs a named statistical test;
-- Pareto claims need the correct space and reference setting.
-
-## Compared with domain writing packs
-
-Domain writing packs, such as economics or Nature-style workflows, often try to cover the whole publication process. EvoWrite stays narrow on purpose:
-
-- one installable skill;
-- natural EC prose as the only goal;
-- evidence and terminology checks run in the background;
-- a report is written only when you ask for one.
+- **[blader/humanizer](https://github.com/blader/humanizer):** Strong general-purpose taxonomy of AI-sounding prose. EvoWrite specializes the idea for EC with 16 TEVC subfield packs, metaphor-family eradication, and EC evidence checks.
+- **[Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing):** Strong framework for separating necessary scope from defensive hedging. EvoWrite applies that discipline to EC indicators, budgets, constraints, noise models, and theorems.
 
 ## When not to use EvoWrite
 
-- You need a full literature-review agent with citation retrieval.
-- You need Word or LaTeX production automation.
-- You need a generic non-academic humanizer.
-- You want the tool to invent missing experiments, citations, or results.
-
-EvoWrite rewrites and calibrates papers; it does not finish your research for you.
+- You want automated literature retrieval or citation generation.
+- You want LaTeX or Word typesetting automation.
+- You want a tool to fabricate missing baselines, mechanisms, or experimental numbers.

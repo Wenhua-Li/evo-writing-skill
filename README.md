@@ -4,16 +4,16 @@
 
 # EvoWrite
 
-**Natural writing for Evolutionary Computation papers, with the evidence left intact.**
+**Subfield-aware, plain, evidence-faithful academic writing for Evolutionary Computation papers.**
 
-Built from **1,517 TEVC papers (1997–2023)** and a close reading of 150 papers sampled across periods and paper types. EvoWrite rebuilds AI-sounding paragraphs, removes software metaphors and repeated LLM phrasing, and keeps your claims, citations, standard EC terminology, and voice unchanged.
+Grounded in **1,517 pre-LLM IEEE TEVC papers (1997–2023)** (1,358 quality-controlled full texts, 10.7M tokens). EvoWrite matches your manuscript to its exact EC subfield first, removes engineering jargon, AI metaphors, promotional wording, and defensive disclaimers through full semantic rebuilding, and preserves every fact, number, citation, and evidence boundary.
 
-[简体中文](README.zh-CN.md) · [Quick start](docs/quickstart.md) · [Cases](docs/cases.html) · [Docs](docs/)
+[简体中文](README.zh-CN.md) · [Quick start](docs/quickstart.md) · [Cases](docs/cases.html) · [Prompts](docs/prompts.md) · [Comparison](docs/comparison.md)
 
-[![Release](https://img.shields.io/badge/release-v0.6.0-38bdf8)](https://github.com/Wenhua-Li/evo-writing-skill/releases)
+[![Release](https://img.shields.io/badge/release-v1.0.0-38bdf8)](https://github.com/Wenhua-Li/evo-writing-skill/releases)
 [![Agent Skills](https://img.shields.io/badge/agent--skills-compatible-14b8a6)](https://agentskills.io)
 [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC--BY--4.0-blue)](LICENSE)
-[![Corpus](https://img.shields.io/badge/TEVC%20corpus-1997--2023-94a3b8)](skill/references/evidence/methodology.md)
+[![Corpus](https://img.shields.io/badge/TEVC%20corpus-1997--2023-94a3b8)](#evidence-base)
 
 </div>
 
@@ -22,32 +22,26 @@ Built from **1,517 TEVC papers (1997–2023)** and a close reading of 150 papers
 ## See the difference
 
 <table>
-<tr><th>Before — AI-sounding and defensive</th><th>After — plain EC prose</th></tr>
+<tr><th>Before — metaphors, engineering jargon, and overclaiming</th><th>After — subfield-grounded plain EC prose</th></tr>
 <tr><td>
 
-> With the rapid development of evolutionary computation, large-scale multiobjective optimization has become a hot topic. It is worth noting that our proposed method may potentially significantly outperform state-of-the-art algorithms, although we do not claim that it is universally optimal for all problems. The main contributions are as follows: 1) We propose a novel framework. 2) We design an efficient operator. 3) We conduct extensive experiments.
+> In the realm of multimodal multiobjective optimization, our optimization engine acts as a valve that throttles mutation pressure, using an archive certificate as a yardstick to govern admission along the search trajectory rather than relying on a declared protocol. It is worth noting that the method achieves robust and scalable performance.
 
 </td><td>
 
-> Large-scale multiobjective optimization becomes harder as the number of decision variables increases. This paper presents a search framework and a variation operator for this setting. On the tested problems, the proposed algorithm outperforms the algorithms included in the comparison.
+> In multimodal multiobjective optimization, the proposed algorithm adjusts the mutation rate during the search and uses an archive acceptance criterion to decide which candidate solutions enter the archive. *(Unsupported robustness and scalability claims removed; decision-space and objective-space terms kept exact.)*
 
 </td></tr>
 </table>
 
-Nothing is invented, and the defensive hedging is gone.
+**No invented results. No metaphors or software jargon. Exact subfield terminology.**
 
-## Why EvoWrite?
+## What is new in v1.0.0
 
-A generic humanizer can make a paragraph smoother and still keep the abstract, inflated, engineering-flavored wording. EvoWrite rebuilds the paragraph first and then checks it against fixed rules:
-
-- Rewrites from the research meaning when light editing is not enough.
-- Rejects software, management, and promotional metaphors in paper prose.
-- Sends blocked wording and formulaic contrasts back for another rewrite; they never ship as warnings.
-- Keeps `function evaluations`, wall-clock runtime, model-training cost, and implementation complexity apart.
-- Keeps convergence, diversity, feasibility, objective value, and fitness apart.
-- Knows the vocabulary of surrogate-assisted, constrained, dynamic, large-scale, multimodal, and multiobjective optimization.
-- Keeps a necessary methodological limitation once, in the section where the reader needs it.
-- Matches the rhythm of an author's writing sample without copying wording the gate blocks.
+- **Two-level subfield-first routing:** EvoWrite identifies the manuscript's subfield before rewriting and loads only the matching pack(s) from **16 fine-grained TEVC subfield references**—or falls back to the **General EC** reference when a paper spans broad or interdisciplinary EC.
+- **Semantic metaphor-family eradication:** Blocks entire figurative families (certificates/law/governance, rulers/gauges/optics, valves/plumbing/safety gear, software/SaaS jargon, architectural/travel clichés) and forces syntactic rebuilding instead of surface synonym swaps.
+- **Pure intrinsic workflow in English:** Compact English instructions (`SKILL.md` + `references/`) align directly with publication-ready English prose, with zero external script dependencies and zero internal development artifacts.
+- **Clean pre-LLM evidence base:** All terminology, idioms, and metaphor base-rate checks are grounded strictly in 1997–2023 IEEE TEVC papers to avoid post-2023 LLM stylistic contamination.
 
 ## Quick start
 
@@ -55,7 +49,7 @@ A generic humanizer can make a paragraph smoother and still keep the abstract, i
 npx skills add Wenhua-Li/evo-writing-skill
 ```
 
-Or:
+Or install directly:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Wenhua-Li/evo-writing-skill/main/install.sh | bash
@@ -70,107 +64,87 @@ iwr https://raw.githubusercontent.com/Wenhua-Li/evo-writing-skill/main/install.p
 Then ask:
 
 ```text
-Use evo-write. Rewrite this introduction to remove AI tells and defensive writing.
+Use evo-write. Rewrite this section to remove AI phrasing, metaphors, and engineering jargon.
 Return only the revised English.
 ```
 
 More options: [`docs/install.html`](docs/install.html) and [`docs/quickstart.md`](docs/quickstart.md).
 
-## What it does
+## Subfield coverage (16 packs + General EC fallback)
 
-### Rebuilds AI-sounding prose
-
-When a draft is full of AI phrasing, EvoWrite notes what each paragraph actually says and writes it again. Swapping adjectives and connectors on the old sentence skeleton does not count as a rewrite.
-
-### Enforces plain EC English
-
-The blocked list covers the reported terms `axes`, `synthetic`, `provenance`, `admission`, `extreme`, `declared`, `protocol`, `tie`, `saturated`, `trajectories`, `certified`, `menus`, `audit`, `inferred`, `rather than`, `trial`, `rival`, and `refinement`, together with common inflections and related LLM wording.
-
-A hit sends the text back; nothing is delivered with warnings attached. Narrow technical exceptions protect standard usage such as the DE `trial vector`, an actual robot trajectory, a stated `synthetic data` category, coordinate axes, and established `extreme solutions`. The complete rules are in [`skill/data/prose-gate.json`](skill/data/prose-gate.json).
-
-### Checks structure and repetition
-
-The gate also rejects formulaic `rather than`, `instead of`, and `not X but Y` contrasts, empty research-interest openings, `do not claim` disclaimers, `robustness` and `scalability` claims with no stated evidence, repeated sentence-opening connectors, three sentences in a row with the same two-word opening, and repeated six-word sequences. A clean scan does not prove the text reads well, so human review is still needed.
-
-### Removes defensive writing
-
-- `We do not claim...` → a direct statement of the evaluation scope;
-- `may potentially suggest` → `suggests`, `indicates`, or a precise bounded statement;
-- repeated limitations → one concrete limitation in the right section.
-
-### Preserves scientific meaning
-
-EvoWrite does not invent research, and it does not quietly strengthen claims. Citations, DOIs, numerical results, uncertainty, negative results, theorem conditions, benchmark names, baselines, indicators, budgets, statistical tests, algorithm mechanisms, assumptions, and application constraints are carried over unchanged.
-
-### Checks claim strength when asked
-
-On request, Audit mode flags claims the evidence does not support: `statistically significant` with no test, `optimal` with no guarantee, `robust` with no perturbation model, `scalable` with no dimension and budget ranges, and `efficient` with no defined cost measure.
+| Subfield | Core terminology & checks |
+|---|---|
+| **Multimodal Multiobjective (MMOP)** | Equivalent PSs, decision-space vs. objective-space diversity, `IGDX`, `PSP`, `MMF`/`IDMP` |
+| **Constrained Multiobjective (CMOP)** | `CPF`/`UPF`, `CDP`, infeasible barriers, feasible rate, `MW`/`LIR-CMOP`/`DAS-CMOP` |
+| **Many-Objective (MaOP)** | Loss of selection pressure, dominance resistance, reference vectors, `SDE`, `DTLZ`/`WFG`/`MaF` |
+| **Multiobjective Core (MOP/EMO)** | Pareto dominance, `PS`/`PF`, `NSGA-II`/`MOEA/D`, `HV`/`IGD+`, normalization & reference points |
+| **Expensive / Surrogate-Assisted (SAEA)** | Exact FEs vs. surrogate training cost, Kriging/RBF, `EI`/`LCB`, online vs. offline leakage |
+| **Large-Scale & Sparse (LSGO/LSMOP)** | Variable grouping (`DG`/`DVA`), cooperative coevolution, grouping FEs, binary-real sparse encoding |
+| **Dynamic Optimization (DOP/DMOP)** | Change detection, severity/frequency ($n_t, \tau_t$), tracking, `MIGD`/`MHV`, `MPB`/`DF` |
+| **Constrained Single-Objective (COP)** | Equality tolerance $\delta$, feasibility rules, stochastic ranking, feasible rate, `CEC` suites |
+| **Single-Objective Multimodal (MMO)** | Niching, speciation, fitness sharing, accuracy level $\varepsilon$, `PR`/`SR` |
+| **Multitasking & Transfer (EMTO/ETO)** | Unified space, skill factor, `rmp`, negative transfer, per-task FE fairness |
+| **Bilevel, Noisy & Robust (BOP/ROOT)** | `UL-FEs` vs. `LL-FEs`, lower-level optimality, explicit perturbation/noise models |
+| **Combinatorial, Scheduling & Routing** | Permutation legality, `2-opt`/critical-path local search, `BKS` gap, wall-clock fairness |
+| **Genetic Programming & Hyper-Heuristics** | Function/terminal sets, code bloat, held-out generalization, `GPHH` dispatching rules |
+| **Evolutionary ML, FS, NAS, LCS & QD** | Train/val/test isolation, `GPU days`, `Params`/`FLOPs`, `k`-fold CV, `QD-score` |
+| **EC Theory & Runtime Analysis** | Expected first hitting time, drift/Markov chain, convergence modes, assumption visibility |
+| **Continuous Black-Box (DE/PSO/ES/EDA)** | DE `trial vector`, `SHADE`/`L-SHADE`, `CMA-ES` invariance, local-search FE accounting |
+| **General EC (Fallback)** | Core EC vocabulary, notation consistency, statistical reporting, robotics/hardware applications |
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A[Your draft] --> B[Record claims and evidence]
-    B --> C[Rebuild from meaning]
-    C --> D[Plain EC language pass]
-    D --> E[Hard prose gate]
-    E --> F[Fact and terminology check]
-    F --> G[Final paper text]
-    E -- blocked wording --> C
+    A[Input draft or notes] --> B[Extract semantic inventory]
+    B --> C[Match 1-2 subfield packs or General EC]
+    C --> D[Rebuild prose from meaning]
+    D --> E[Apply metaphor-family and structure gate]
+    E --> F[Verify facts, numbers, and claim scope]
+    F --> G[Publication-ready English]
+    E -- violation found --> D
 ```
 
-If your setup can run Python, the exact candidate text can be checked with:
-
-```bash
-python tools/scripts/check_prose.py -
-```
-
-The checker uses the Python standard library only. Where nothing can be executed, the same JSON rules are applied by hand.
+1. **Rewrite / Humanize (default):** Returns only the revised English paper text.
+2. **Draft from Notes:** Writes strictly what the notes support. Sparse inputs (problem + method name + goal only) automatically use sparse-draft mode (<= 80 words plus at most three missing-information questions).
+3. **Voice Match:** Adapts sentence rhythm and directness from your sample without reintroducing banned metaphors or copying facts.
+4. **Audit (on request only):** Produces a four-part diagnostic report (`Main issues`, `Evidence and scope risks`, `Revised text`, `Remaining decisions for the author`).
 
 ## Evidence base
 
-The public package contains aggregate statistics and original guidance, never the source papers.
+The public repository contains original guidance derived from aggregate corpus analysis—never copyrighted source papers:
 
-- Corpus: 1,517 TEVC Markdown papers from 1997–2023
-- Language analysis: 1,358 quality-controlled papers
-- Qualitative review: 150 papers sampled across periods, paper types, and research settings
-- Excluded: 2024+ papers and unassigned early-access material
-- Purpose: grounding the rules in real EC writing and confirming common expressions; corpus frequency never overrides the blocked list
-
-See [`skill/references/evidence/methodology.md`](skill/references/evidence/methodology.md), [`corpus-findings.md`](skill/references/evidence/corpus-findings.md), and [`limitations.md`](skill/references/evidence/limitations.md).
+- **Corpus:** 1,517 IEEE TEVC papers from 1997–2023 (strictly pre-LLM cutoff)
+- **Quality-controlled prose set:** 1,358 papers (~10.7 million tokens) used for subfield terminology mining, section verb statistics, and metaphor base-rate auditing
+- **Excluded:** 2024+ papers and early-access manuscripts
 
 ## Repository layout
 
 ```text
-├── SKILL.md          # evo-write entry point
-├── skill/            # runtime references, voices, examples, templates, data
-├── docs/             # website, guides, cases, release notes, public assets
-├── tools/            # corpus analysis, prose gate, and behavior evaluations
-├── install.sh
-├── install.ps1
+├── SKILL.md               # Entry point, routing table, and rewriting pipeline
+├── references/
+│   ├── core/              # Plain-EC gate, claim calibration, sections/genres, General EC fallback
+│   └── subfields/         # 16 fine-grained EC subfield terminology and pitfall packs
+├── docs/                  # Quick start, prompt recipes, comparison, showcase pages
+├── install.sh / install.ps1
 └── install-manifest.txt
 ```
 
 ## Limits
 
-- EvoWrite improves readability and claim calibration; it does not guarantee publication.
-- The goal is prose that reads naturally to human reviewers, not AI-detector evasion.
-- The corpus evidence is TEVC-specific and independent of IEEE or TEVC editorial policy.
-- Source papers are not included; aggregate statistics and original guidance are.
-- Voice matching depends on the quality of the supplied writing sample.
-
-## Contributing
-
-Contributions are welcome, especially EC-specific before/after examples, behavior cases for unsupported claims, domain guides, and installer improvements. See [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md).
+- EvoWrite improves technical clarity, terminology precision, and claim calibration; it does not guarantee publication.
+- Its target is human EC reviewers, not AI-detector evasion.
+- It is independent of IEEE and TEVC editorial policy.
+- It never invents missing baselines, citations, experimental setups, or numerical results.
 
 ## Citation
 
 ```bibtex
 @software{li_evowrite_2026,
   author  = {Li, Wenhua},
-  title   = {EvoWrite: Natural Evolutionary Computation Paper Writing},
+  title   = {EvoWrite: Subfield-Aware Academic Writing for Evolutionary Computation},
   year    = {2026},
-  version = {0.6.0},
+  version = {1.0.0},
   url     = {https://github.com/Wenhua-Li/evo-writing-skill},
   license = {MIT and CC-BY-4.0}
 }
@@ -178,12 +152,12 @@ Contributions are welcome, especially EC-specific before/after examples, behavio
 
 ## Acknowledgements
 
-EvoWrite's structural analysis of AI tells was inspired by [blader/humanizer](https://github.com/blader/humanizer), and its claim-forward and positive-scope treatment was inspired by [Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing). The rules, examples, and domain evidence here are redesigned for Evolutionary Computation.
+EvoWrite's structural treatment of AI tells was inspired by [blader/humanizer](https://github.com/blader/humanizer), and its positive-scope treatment of defensive writing was inspired by [Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing). All rules, subfield packs, and examples are written specifically for Evolutionary Computation.
 
 ## License
 
-- Scripts: [MIT License](LICENSE)
-- Skill documentation, rules, templates, examples, and aggregate data: [CC BY 4.0](LICENSE-CC-BY-4.0)
+- Install scripts: [MIT License](LICENSE)
+- Skill instructions, subfield references, and documentation: [CC BY 4.0](LICENSE-CC-BY-4.0)
 
 ## Star History
 

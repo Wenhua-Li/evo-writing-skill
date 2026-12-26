@@ -3,7 +3,7 @@ param(
   [ValidateSet('claude','codex','kimi','generic')]
   [string]$Agent = 'generic',
   [string]$Dest,
-  [string]$Ref = 'v0.6.0',
+  [string]$Ref = 'v1.0.0',
   [switch]$Force,
   [switch]$DryRun,
   [switch]$Doctor
@@ -19,8 +19,10 @@ $Target = Join-Path $Dest $SkillName
 
 if ($Doctor) {
   $Skill = Join-Path $Target 'SKILL.md'
+  $Core = Join-Path $Target 'references\core\plain-ec-prose.md'
   if (-not (Test-Path $Skill)) { throw "EvoWrite is not installed at $Target" }
   if (-not (Select-String -Path $Skill -Pattern '^name: evo-write$' -Quiet)) { throw 'SKILL.md does not declare name: evo-write' }
+  if (-not (Test-Path $Core)) { throw "EvoWrite installation is missing core references at $Target" }
   Write-Host "EvoWrite installation looks valid: $Target"
   exit 0
 }
@@ -46,6 +48,7 @@ function Install-FromManifest([string]$Temp) {
   Write-Host "Downloading EvoWrite file manifest from $BaseUrl..."
   $ManifestFile = Join-Path $Temp 'manifest.txt'
   Download-WithRetries "$BaseUrl/install-manifest.txt" $ManifestFile
+  Copy-Item $ManifestFile (Join-Path $Source 'install-manifest.txt') -Force
   foreach ($Rel in (Get-Content $ManifestFile)) {
     $Rel = $Rel.Trim()
     if (-not $Rel) { continue }
@@ -57,7 +60,7 @@ function Install-FromManifest([string]$Temp) {
 }
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-if (Test-Path (Join-Path $ScriptDir 'SKILL.md')) {
+if ($ScriptDir -and (Test-Path (Join-Path $ScriptDir 'SKILL.md'))) {
   $Source = $ScriptDir
 } else {
   $Temp = Join-Path ([IO.Path]::GetTempPath()) ("evowrite-" + [guid]::NewGuid().ToString('N'))
@@ -67,6 +70,7 @@ if (Test-Path (Join-Path $ScriptDir 'SKILL.md')) {
     $Archive = Join-Path $Temp 'evo-write.zip'
     try {
       Write-Host 'Downloading EvoWrite release archive...'
+      New-Item -ItemType Directory -Force -Path $Temp | Out-Null
       Download-WithRetries $ZipUrl $Archive
       $Extract = Join-Path $Temp 'extract'
       Expand-Archive -Path $Archive -DestinationPath $Extract
@@ -99,8 +103,19 @@ if (Test-Path $Target) {
 }
 New-Item -ItemType Directory -Force -Path $Target | Out-Null
 
-Get-ChildItem -Path $Source -Force | Where-Object { $_.Name -notin @('.git','build','dist','__pycache__') } | ForEach-Object {
-  Copy-Item $_.FullName -Destination $Target -Recurse -Force
+$ManifestPath = Join-Path $Source 'install-manifest.txt'
+if (Test-Path $ManifestPath) {
+  foreach ($Rel in (Get-Content $ManifestPath)) {
+    $Rel = $Rel.Trim()
+    if (-not $Rel) { continue }
+    $SrcFile = Join-Path $Source $Rel
+    $DstFile = Join-Path $Target $Rel
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $DstFile) | Out-Null
+    Copy-Item $SrcFile $DstFile -Force
+  }
+} else {
+  Copy-Item (Join-Path $Source 'SKILL.md') (Join-Path $Target 'SKILL.md') -Force
+  Copy-Item (Join-Path $Source 'references') (Join-Path $Target 'references') -Recurse -Force
 }
 
 if (-not (Select-String -Path (Join-Path $Target 'SKILL.md') -Pattern '^name: evo-write$' -Quiet)) { throw 'Installation validation failed.' }

@@ -11,8 +11,8 @@
   <path d="M72 548C156 432 236 352 322 282C394 224 462 158 526 82" fill="none" stroke="url(#front)" stroke-width="18" stroke-linecap="round" filter="url(#glow)"/>
   <g fill="#f8fafc" filter="url(#glow)"><circle cx="72" cy="548" r="16"/><circle cx="156" cy="432" r="13"/><circle cx="236" cy="352" r="12"/><circle cx="322" cy="282" r="13"/><circle cx="526" cy="82" r="16"/></g>
   <text x="592" y="138" fill="#f8fafc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="76" font-weight="760">EvoWrite</text>
-  <text x="596" y="200" fill="#bae6fd" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30">Natural writing for Evolutionary Computation papers</text>
-  <text x="596" y="246" fill="#94a3b8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22">Anti-AI tells · Anti-defensive prose · Evidence-aware EC writing</text>
+  <text x="596" y="200" fill="#bae6fd" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="29">Subfield-aware writing for Evolutionary Computation</text>
+  <text x="596" y="246" fill="#94a3b8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21">v1.0.0 · 16 Subfield Packs · Zero Metaphors · TEVC 1997–2023</text>
   <g transform="translate(590 318)">
     <rect width="596" height="218" rx="24" fill="#0f172a" stroke="#1e293b"/>
     <rect x="24" y="24" width="252" height="170" rx="16" fill="#111827" stroke="#334155"/>

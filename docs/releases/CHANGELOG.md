@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.0.0
+
+### Added
+
+- Two-level subfield-first routing across **16 fine-grained Evolutionary Computation subfield packs** (`references/subfields/`) plus a **General EC fallback pack** (`references/core/general-ec.md`), grounded strictly in 1,517 pre-LLM IEEE TEVC papers (1997–2023; 1,358 quality-controlled full texts, 10.7M tokens).
+- Semantic metaphor-family gate (`references/core/plain-ec-prose.md`) blocking entire figurative families—certificates/law/governance, rulers/gauges/optics, valves/plumbing/safety gear, software/SaaS jargon, and architectural/promotional clichés—alongside a 3-question unlisted-metaphor test and narrow technical exceptions.
+- Consolidated core references (`references/core/claim-and-evidence.md` and `references/core/sections-and-genres.md`) covering evidence boundaries, six distinct EC cost measures, positive scope statements, sparse-draft discipline, section logic, and four genre voices.
+
+### Changed
+
+- Rebuilt the entire runtime Skill (`SKILL.md` + `references/`) in concise, pure English with a zero-dependency intrinsic workflow.
+- Productized the public repository structure: removed internal exploration notes, version-evolution logs, legacy `skill/` hierarchy, and external Python scripts from the runtime Skill and public repository.
+- Updated `install-manifest.txt`, `install.sh`, `install.ps1`, `CITATION.cff`, READMEs, and documentation site to `v1.0.0`.
+
 ## v0.6.0
 
 ### Changed

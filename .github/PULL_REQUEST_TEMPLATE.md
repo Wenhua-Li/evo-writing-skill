@@ -4,8 +4,9 @@
 
 ## Verification
 
-- [ ] `python -m py_compile tools/scripts/*.py`
-- [ ] `python tools/scripts/build_release.py --root . --version v0.6.0`
-- [ ] Added or updated an example/behavior case if behavior changed
+- [ ] Every path in `install-manifest.txt` exists and matches the runtime skill layout
+- [ ] `./install.sh --dry-run` or `.\install.ps1 -DryRun` and `-Doctor` pass
+- [ ] `SKILL.md` and `references/` contain no internal development traces, version logs, or external script dependencies
+- [ ] Any updated examples or subfield references pass `references/core/plain-ec-prose.md` and `references/core/claim-and-evidence.md`
 
 ## Notes

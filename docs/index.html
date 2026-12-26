@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EvoWrite — Natural Evolutionary Computation Paper Writing</title>
-  <meta name="description" content="Agent skill for natural Evolutionary Computation paper writing, with the evidence kept intact.">
+  <title>EvoWrite — Subfield-Aware Academic Writing for Evolutionary Computation</title>
+  <meta name="description" content="Subfield-aware Agent Skill for plain, evidence-faithful Evolutionary Computation paper writing, grounded in 1,517 pre-LLM IEEE TEVC papers (1997–2023).">
   <style>
     :root{--bg:#020617;--panel:#0f172a;--panel2:#111827;--text:#e2e8f0;--muted:#94a3b8;--teal:#14b8a6;--cyan:#38bdf8;--line:#1e293b;--soft:#5eead4;--radius:24px}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#134e4a66,transparent 34%),radial-gradient(circle at 8% 20%,#38bdf820,transparent 28%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.65}
@@ -31,23 +31,23 @@
   <main id="top" class="wrap">
     <section class="hero">
       <div>
-        <span class="pill fade">Agent Skill for Evolutionary Computation</span>
+        <span class="pill fade">EvoWrite v1.0.0 · Agent Skill for Evolutionary Computation</span>
         <h1 class="fade d1">EvoWrite</h1>
-        <p class="lead fade d2">Natural writing for EC papers, with the evidence kept intact.</p>
-        <p class="muted fade d2">Built from 1,517 TEVC papers (1997–2023). EvoWrite removes AI tells and defensive prose while keeping claims, evidence, EC terminology, and your voice unchanged.</p>
+        <p class="lead fade d2">Subfield-aware, plain academic writing for EC papers, with the evidence kept intact.</p>
+        <p class="muted fade d2">Grounded in 1,517 pre-LLM IEEE TEVC papers (1997–2023). EvoWrite matches your manuscript to its exact EC subfield first, removes engineering jargon, AI metaphors, and defensive prose through full semantic rebuilding, and preserves every fact, number, citation, and evidence boundary.</p>
         <div class="cta fade d3"><a class="btn primary" href="#install">Install EvoWrite</a><a class="btn secondary" href="#cases">See cases</a><a class="btn secondary" href="https://github.com/Wenhua-Li/evo-writing-skill">GitHub</a></div>
-        <div class="stats fade d3"><div class="stat"><b>1,517</b><span>TEVC papers</span></div><div class="stat"><b>150</b><span>reviewed exemplars</span></div><div class="stat"><b>0</b><span>invented evidence</span></div></div>
+        <div class="stats fade d3"><div class="stat"><b>1,517</b><span>pre-LLM TEVC papers</span></div><div class="stat"><b>16 + 1</b><span>subfield packs + fallback</span></div><div class="stat"><b>0</b><span>invented evidence</span></div></div>
       </div>
-      <div class="heroCard fade d2 float"><img src="assets/social-preview.svg" alt="EvoWrite social preview"><span class="chip">Anti-AI tells</span><span class="chip">Anti-defensive prose</span><span class="chip">EC claim calibration</span><span class="chip">Voice matching</span></div>
+      <div class="heroCard fade d2 float"><img src="assets/social-preview.svg" alt="EvoWrite social preview"><span class="chip">16 Subfield Packs</span><span class="chip">Zero Metaphors &amp; Jargon</span><span class="chip">EC Claim Calibration</span><span class="chip">Zero Dependencies</span></div>
     </section>
 
     <section id="cases">
       <h2 class="sectionTitle">See what changes</h2>
       <p class="sectionLead">From the public verification cases: fewer AI tells, no defensive disclaimers, no invented evidence.</p>
-      <div class="tabs"><button class="tab active" data-case="intro">Introduction</button><button class="tab" data-case="audit">Overclaim</button><button class="tab" data-case="cost">Cost claim</button></div>
+      <div class="tabs"><button class="tab active" data-case="metaphor">Metaphors &amp; jargon</button><button class="tab" data-case="intro">Introduction</button><button class="tab" data-case="audit">Overclaim</button><button class="tab" data-case="cost">Cost claim</button></div>
       <div class="grid2">
-        <div class="card"><h3>Before</h3><p id="beforeText" class="quote bad">With the rapid development of evolutionary computation, large-scale multiobjective optimization has become a hot topic. It is worth noting that our proposed method may potentially significantly outperform state-of-the-art algorithms, although we do not claim that it is universally optimal for all problems.</p></div>
-        <div class="card"><h3>After</h3><p id="afterText" class="quote good">Large-scale multiobjective optimization remains challenging for evolutionary algorithms as the number of decision variables increases. On the tested problems, the proposed algorithm outperforms the state-of-the-art algorithms included in the comparison.</p></div>
+        <div class="card"><h3>Before</h3><p id="beforeText" class="quote bad">In the realm of multimodal multiobjective optimization, our optimization engine acts as a valve that throttles mutation pressure, using an archive certificate as a yardstick to govern admission along the search trajectory rather than relying on a declared protocol.</p></div>
+        <div class="card"><h3>After</h3><p id="afterText" class="quote good">In multimodal multiobjective optimization, the proposed algorithm adjusts the mutation rate during the search and uses an archive acceptance criterion to decide which candidate solutions enter the archive.</p></div>
       </div>
       <p style="margin-top:18px"><a href="cases.html">More writing cases →</a></p>
     </section>
@@ -65,8 +65,8 @@
     <section>
       <h2 class="sectionTitle">Built for EC evidence</h2>
       <p class="sectionLead">A generic humanizer can make prose smoother. EvoWrite also checks whether each claim has the EC evidence it needs.</p>
-      <div class="steps"><div class="step"><b>Preserve</b><span>claims, citations, values, negative results</span></div><div class="step"><b>Remove</b><span>AI tells and boilerplate</span></div><div class="step"><b>Rewrite</b><span>defensive framing into positive scope</span></div><div class="step"><b>Calibrate</b><span>FEs, runtime, convergence, diversity, feasibility</span></div><div class="step"><b>Return</b><span>natural paper text by default</span></div></div>
-      <p style="margin-top:24px"><span class="domain">multiobjective</span><span class="domain">many-objective</span><span class="domain">constrained</span><span class="domain">dynamic</span><span class="domain">expensive</span><span class="domain">surrogate-assisted</span><span class="domain">large-scale</span><span class="domain">multimodal</span><span class="domain">combinatorial</span><span class="domain">neuroevolution</span></p>
+      <div class="steps"><div class="step"><b>Match</b><span>route to 1–2 of 16 subfield packs or General EC</span></div><div class="step"><b>Rebuild</b><span>replace metaphors, jargon, and AI syntax from meaning</span></div><div class="step"><b>Scope</b><span>turn defensive disclaimers into positive scope</span></div><div class="step"><b>Calibrate</b><span>FEs, wall-clock time, surrogate cost, convergence, feasibility</span></div><div class="step"><b>Deliver</b><span>plain, publication-ready English text by default</span></div></div>
+      <p style="margin-top:24px"><span class="domain">multimodal multiobjective</span><span class="domain">constrained multiobjective</span><span class="domain">many-objective</span><span class="domain">multiobjective core</span><span class="domain">expensive / surrogate-assisted</span><span class="domain">large-scale &amp; sparse</span><span class="domain">dynamic optimization</span><span class="domain">constrained single-objective</span><span class="domain">multimodal &amp; niching</span><span class="domain">multitasking &amp; transfer</span><span class="domain">bilevel &amp; robust</span><span class="domain">combinatorial &amp; scheduling</span><span class="domain">GP &amp; hyper-heuristics</span><span class="domain">evolutionary ML &amp; NAS</span><span class="domain">EC theory &amp; runtime</span><span class="domain">DE / PSO / ES / EDA</span></p>
     </section>
 
     <section id="install">
@@ -80,7 +80,7 @@
 
     <section>
       <h2 class="sectionTitle">Why not just use a generic humanizer?</h2>
-      <div class="card"><table><tr><th>Generic humanizer</th><th>EvoWrite</th></tr><tr><td>Removes general AI tells</td><td>Removes general and EC-specific AI tells</td></tr><tr><td>Keeps prose factual</td><td>Keeps prose factual and technically calibrated for EC</td></tr><tr><td>No cost model</td><td>Distinguishes FEs, wall-clock runtime, model-training cost, and complexity</td></tr><tr><td>One style for every field</td><td>Supports algorithm, theory, benchmark, survey, and application papers</td></tr></table></div>
+      <div class="card"><table><tr><th>Generic humanizer</th><th>EvoWrite v1.0.0</th></tr><tr><td>Swaps isolated AI words</td><td>Eliminates entire metaphor and software-jargon families by rebuilding sentences from meaning</td></tr><tr><td>One generic style for all papers</td><td>Routes to 16 fine-grained EC subfield packs plus a General EC fallback</td></tr><tr><td>No EC cost model</td><td>Distinguishes exact FEs, surrogate training cost, wall-clock time, generations, and asymptotic complexity</td></tr><tr><td>Leaves unsupported superlatives intact</td><td>Calibrates significance, scalability, robustness, and optimality claims to the supplied evidence</td></tr></table></div>
     </section>
 
     <section id="evidence">
@@ -92,7 +92,7 @@
     <section id="faq">
       <h2 class="sectionTitle">FAQ</h2>
       <details><summary>Does EvoWrite try to bypass AI detectors?</summary><p class="muted">No. The goal is natural prose for human reviewers, not detector evasion.</p></details>
-      <details><summary>Does the public repository include TEVC papers?</summary><p class="muted">No. It includes aggregate statistics, scripts, original rules, examples, and templates—not the source papers.</p></details>
+      <details><summary>Does the public repository include TEVC papers?</summary><p class="muted">No. It contains only original writing rules, subfield references, installers, and documentation derived from aggregate corpus analysis—never copyrighted source papers.</p></details>
       <details><summary>Will it invent missing experiments or citations?</summary><p class="muted">No. Unsupported claims are removed, narrowed, or listed as missing information outside the paper text.</p></details>
     </section>
   </main>
@@ -101,6 +101,7 @@
 
   <script>
     const cases={
+      metaphor:{before:"In the realm of multimodal multiobjective optimization, our optimization engine acts as a valve that throttles mutation pressure, using an archive certificate as a yardstick to govern admission along the search trajectory rather than relying on a declared protocol.",after:"In multimodal multiobjective optimization, the proposed algorithm adjusts the mutation rate during the search and uses an archive acceptance criterion to decide which candidate solutions enter the archive."},
       intro:{before:"With the rapid development of evolutionary computation, large-scale multiobjective optimization has become a hot topic. It is worth noting that our proposed method may potentially significantly outperform state-of-the-art algorithms, although we do not claim that it is universally optimal for all problems.",after:"Large-scale multiobjective optimization remains challenging for evolutionary algorithms as the number of decision variables increases. On the tested problems, the proposed algorithm outperforms the state-of-the-art algorithms included in the comparison."},
       audit:{before:"The proposed robust and scalable algorithm significantly outperforms all state-of-the-art optimizers and proves that it is optimal for expensive multiobjective optimization.",after:"On the tested expensive multiobjective problems, the proposed algorithm outperforms the compared baselines in the reported indicator, with statistically significant differences under the stated statistical test."},
       cost:{before:"The surrogate-assisted algorithm is highly efficient because it converges in only 20 generations.",after:"The surrogate-assisted algorithm reaches the reported solution quality within the stated budget of exact function evaluations; model-training overhead is reported separately."}

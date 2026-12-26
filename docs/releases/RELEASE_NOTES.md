@@ -1,3 +1,32 @@
+# Release Notes — v1.0.0
+
+## Summary
+
+EvoWrite v1.0.0 is a full ground-up upgrade grounded strictly in **1,517 pre-LLM IEEE TEVC papers (1997–2023)** (1,358 quality-controlled full texts, ~10.7M tokens). It introduces two-level subfield-first routing across 16 EC subfields plus a General EC fallback, replaces isolated word lists with semantic metaphor-family eradication, and ships a clean, zero-dependency English runtime Skill free of internal development traces.
+
+## Two-level subfield-first routing
+
+- Before rewriting, EvoWrite identifies the manuscript's exact EC subfield and loads only the matching 1–2 packs from `references/subfields/` (16 packs covering MMOP, CMOP, MaOP, MOP/EMO, SAEA, LSGO/LSMOP, DOP/DMOP, COP, MMO, EMTO/ETO, BOP/ROOT, Combinatorial/Scheduling/Routing, GP/GPHH, Evolutionary ML/NAS/FS/LCS/QD, Theory/Runtime Analysis, and Continuous DE/PSO/ES/EDA).
+- For broad, early, or interdisciplinary EC papers that do not fit one narrow subfield, EvoWrite falls back cleanly to `references/core/general-ec.md`.
+
+## Semantic metaphor-family eradication
+
+- `references/core/plain-ec-prose.md` blocks five recurring AI figurative families—certificates/law/governance (`certificate`, `warrant`, `governance`, `protocol`, `admission`), rulers/gauges/optics (`ruler`, `yardstick`, `gauge`, `lens`), valves/plumbing/safety gear (`valve`, `throttle`, `lever`, `guardrail`, `seatbelt`), software/SaaS jargon (`engine`, `pipeline`, `orchestrate`, `menu`, `telemetry`), and architectural/promotional clichés—and forces full semantic rebuilding rather than surface synonym swaps.
+- Includes an empirical pre-LLM EC verb bank, before/after rebuilds, narrow technical exceptions (e.g., DE `trial vector`, physical robot `trajectory`), and a 3-question test to catch unlisted metaphors.
+
+## Clean, zero-dependency runtime & productized repository
+
+- `SKILL.md` and `references/` are written in concise English directly aligned with target paper prose, with no external Python script dependencies and no internal version-history or exploration traces.
+- `install-manifest.txt`, `install.sh`, and `install.ps1` default to `v1.0.0` and install the 26-file runtime Skill cleanly.
+
+## Evidence and safety boundary
+
+- Source TEVC papers are never included.
+- 2024+ papers and early-access manuscripts remain excluded to avoid post-2023 LLM stylistic contamination.
+- EvoWrite is independent of IEEE and TEVC editorial policy and never invents citations, baselines, experiments, or numerical results.
+
+---
+
 # Release Notes — v0.6.0
 
 ## Summary
