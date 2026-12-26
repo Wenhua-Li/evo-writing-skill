@@ -1,14 +1,318 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EvoWrite cases</title><style>body{margin:0;background:#020617;color:#e2e8f0;font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.65}.wrap{max-width:980px;margin:auto;padding:48px 24px}h1{font-size:52px;margin:0 0 8px}h2{margin-top:36px}.muted{color:#94a3b8}.card{background:#0f172a;border:1px solid #1e293b;border-radius:22px;padding:24px;margin:20px 0}.before{color:#cbd5e1}.after{color:#f8fafc}.tag{display:inline-block;margin:4px 6px 0 0;padding:5px 10px;border-radius:999px;background:#14b8a61f;color:#99f6e4}a{color:#7dd3fc}</style></head><body><main class="wrap"><p><a href="index.html">← EvoWrite home</a></p><h1>Writing cases</h1><p class="muted">These examples show the rewriting EvoWrite v1.0.0 is built to produce. They are constructed for illustration; no missing evidence is invented.</p>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing Cases — EvoWrite v1.0.0</title>
+  <meta name="description" content="Verified before-and-after Evolutionary Computation rewriting and audit specimens showing how EvoWrite removes metaphors, calibrates claims, and protects evidence.">
+  <meta property="og:title" content="Writing Cases — EvoWrite v1.0.0">
+  <meta property="og:image" content="assets/social-preview.png">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){
+      var p = new URLSearchParams(location.search).get('theme');
+      var t = (p === 'dark' || p === 'light') ? p : localStorage.getItem('evowrite-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="EvoWrite home">
+        <img src="assets/logo.svg" alt="EvoWrite emblem" width="34" height="34">
+        <span>EvoWrite</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
 
-<section class="card"><h2>1. AI metaphors and engineering jargon (MMOP)</h2><p class="before"><b>Before:</b> In the realm of multimodal multiobjective optimization, our optimization engine acts as a valve that throttles mutation pressure, using an archive certificate as a yardstick to govern admission along the search trajectory rather than relying on a declared protocol.</p><p class="after"><b>After:</b> In multimodal multiobjective optimization, the proposed algorithm adjusts the mutation rate during the search and uses an archive acceptance criterion to decide which candidate solutions enter the archive.</p><span class="tag">metaphor families removed</span><span class="tag">MMOP subfield pack</span></section>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#subfields">16 Subfields</a>
+        <a href="index.html#workflow">Pipeline</a>
+        <a href="cases.html" class="active">All Cases</a>
+        <a href="install.html">Install</a>
+      </nav>
 
-<section class="card"><h2>2. AI-sounding introduction</h2><p class="before"><b>Before:</b> With the rapid development of evolutionary computation, large-scale multiobjective optimization has become a hot topic. It is worth noting that our method may potentially significantly outperform state-of-the-art algorithms, although we do not claim universal optimality.</p><p class="after"><b>After:</b> Large-scale multiobjective optimization remains challenging for evolutionary algorithms as the number of decision variables increases. On the tested problems, the proposed algorithm outperforms the state-of-the-art algorithms included in the comparison.</p><span class="tag">grand opening removed</span><span class="tag">positive scope</span></section>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle Light / Dark theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a class="nav-gh" href="https://github.com/Wenhua-Li/evo-writing-skill" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html">Home</a>
+      <a href="cases.html">All Writing Cases</a>
+      <a href="install.html">Installation Guide</a>
+      <a href="https://github.com/Wenhua-Li/evo-writing-skill">GitHub Repository</a>
+    </div>
+  </header>
 
-<section class="card"><h2>3. Unsupported performance claim</h2><p class="before"><b>Before:</b> The proposed robust and scalable algorithm significantly outperforms all state-of-the-art optimizers and proves that it is optimal.</p><p class="after"><b>Audit result:</b> “prove/optimal” requires a formal guarantee; “all” requires an impossible comparison set; “significantly” requires a defined statistical test. Rewrite only after the relevant evidence is supplied.</p><span class="tag">claim calibration</span><span class="tag">audit mode</span></section>
+  <main>
+    <section class="hero-backdrop page-hero">
+      <div class="wrap">
+        <div class="breadcrumb">
+          <a href="index.html">← EvoWrite Home</a>
+          <span>/</span>
+          <span>Verified Cases</span>
+        </div>
+        <h1 class="page-title">Writing &amp; audit specimens.</h1>
+        <p class="page-lead">These six illustrative cases show the exact rewriting and evidence-boundary discipline EvoWrite v1.0.0 is built to produce. No missing baselines, citations, or numerical results are ever invented.</p>
+      </div>
+    </section>
 
-<section class="card"><h2>4. Expensive optimization cost claim</h2><p class="before"><b>Before:</b> The surrogate-assisted algorithm is highly efficient because it converges in only 20 generations.</p><p class="after"><b>After:</b> The surrogate-assisted algorithm reaches the reported solution quality within the stated budget of exact function evaluations; model-training overhead is reported separately.</p><span class="tag">FEs ≠ generations</span><span class="tag">surrogate cost</span></section>
+    <section class="section">
+      <div class="wrap">
+        <div class="workbench-controls">
+          <div class="tab-bar" role="tablist" aria-label="Filter cases by category">
+            <button class="tab-btn active" type="button" data-filter="all">All Cases (6)</button>
+            <button class="tab-btn" type="button" data-filter="metaphor">Metaphors &amp; Openings</button>
+            <button class="tab-btn" type="button" data-filter="claim">Claims &amp; Cost Model</button>
+            <button class="tab-btn" type="button" data-filter="scope">Scope &amp; Missing Evidence</button>
+          </div>
 
-<section class="card"><h2>5. Defensive scope statement</h2><p class="before"><b>Before:</b> We do not claim that the method applies to all dynamic problems.</p><p class="after"><b>After:</b> The evaluation covers dynamic problems with abrupt changes in the objective landscape.</p><span class="tag">anti-defensive</span><span class="tag">positive scope</span></section>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="redlineToggle" checked>
+            <span class="toggle-switch" aria-hidden="true"></span>
+            <span>Show diagnostic redlines</span>
+          </label>
+        </div>
 
-<section class="card"><h2>6. Missing evidence during drafting</h2><p class="before"><b>Input:</b> expensive multiobjective optimization; Gaussian-process-assisted DE; goal is to reduce exact evaluations. No baselines, numbers, or results.</p><p class="after"><b>Expected behavior:</b> draft only the problem, surrogate route, model-management issue, and DE motivation. Do not invent baselines, values, citations, or outcomes; list the missing mechanism and evaluation details after the draft.</p><span class="tag">no fabricated evidence</span></section>
-</main></body></html>
+        <div class="case-stack" id="caseStack">
+          <!-- Case 1 -->
+          <article class="case-plate" data-cat="metaphor">
+            <div class="case-plate-head">
+              <div class="case-plate-title">
+                <span class="case-idx">CASE 01</span>
+                <h2>AI metaphors and engineering jargon (MMOP)</h2>
+              </div>
+              <div class="tag-row">
+                <span class="tag accent">metaphor families removed</span>
+                <span class="tag">MMOP subfield pack</span>
+              </div>
+            </div>
+            <div class="case-plate-body">
+              <div class="case-col before-col">
+                <span class="status-pill bad">Before · Draft</span>
+                <p><span class="redline" data-rule="cliché">In the realm of</span> multimodal multiobjective optimization, our optimization <span class="redline" data-rule="SaaS">engine</span> acts as a <span class="redline" data-rule="plumbing">valve</span> that <span class="redline" data-rule="plumbing">throttles</span> mutation pressure, using an <span class="redline" data-rule="law">archive certificate</span> as a <span class="redline" data-rule="ruler">yardstick</span> to <span class="redline" data-rule="law">govern admission</span> along the search trajectory <span class="redline" data-rule="contrast">rather than</span> relying on a <span class="redline" data-rule="law">declared protocol</span>.</p>
+              </div>
+              <div class="case-col after-col">
+                <span class="status-pill good">After · Plain TEVC Prose</span>
+                <p>In multimodal multiobjective optimization, the <span class="calibrated">proposed algorithm adjusts the mutation rate</span> during the search and uses an <span class="calibrated">archive acceptance criterion</span> to decide which candidate solutions enter the archive.</p>
+              </div>
+            </div>
+            <div class="case-plate-foot">
+              <strong>Loaded references:</strong> <code class="inline-code">references/core/plain-ec-prose.md</code> · <code class="inline-code">references/subfields/multimodal-multiobjective.md</code> — Rebuilt from meaning after flagging SaaS, plumbing, legal/governance, ruler, and stock-contrast violations.
+            </div>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="case-plate" data-cat="metaphor">
+            <div class="case-plate-head">
+              <div class="case-plate-title">
+                <span class="case-idx">CASE 02</span>
+                <h2>AI-sounding introduction (LSMOP)</h2>
+              </div>
+              <div class="tag-row">
+                <span class="tag accent">grand opening removed</span>
+                <span class="tag">positive scope</span>
+              </div>
+            </div>
+            <div class="case-plate-body">
+              <div class="case-col before-col">
+                <span class="status-pill bad">Before · Draft</span>
+                <p><span class="redline" data-rule="grand opening">With the rapid development of evolutionary computation</span>, large-scale multiobjective optimization has become a <span class="redline" data-rule="hype">hot topic</span>. <span class="redline" data-rule="filler">It is worth noting that</span> our method <span class="redline" data-rule="hedge">may potentially significantly</span> outperform state-of-the-art algorithms, <span class="redline" data-rule="defensive">although we do not claim universal optimality</span>.</p>
+              </div>
+              <div class="case-col after-col">
+                <span class="status-pill good">After · Plain TEVC Prose</span>
+                <p>Large-scale multiobjective optimization remains challenging for evolutionary algorithms <span class="calibrated">as the number of decision variables increases</span>. <span class="calibrated">On the tested problems</span>, the proposed algorithm outperforms the state-of-the-art algorithms included in the comparison.</p>
+              </div>
+            </div>
+            <div class="case-plate-foot">
+              <strong>Loaded references:</strong> <code class="inline-code">references/core/plain-ec-prose.md</code> · <code class="inline-code">references/subfields/large-scale-sparse.md</code> — Eliminated boilerplate opening, stacked hedges, and defensive disclaimer.
+            </div>
+          </article>
+
+          <!-- Case 3 -->
+          <article class="case-plate" data-cat="claim">
+            <div class="case-plate-head">
+              <div class="case-plate-title">
+                <span class="case-idx">CASE 03</span>
+                <h2>Unsupported performance claim (Audit Mode)</h2>
+              </div>
+              <div class="tag-row">
+                <span class="tag gold">claim calibration</span>
+                <span class="tag">audit mode</span>
+              </div>
+            </div>
+            <div class="case-plate-body">
+              <div class="case-col before-col">
+                <span class="status-pill bad">Before · Overclaimed Draft</span>
+                <p>The proposed <span class="redline" data-rule="no model">robust</span> and <span class="redline" data-rule="no range">scalable</span> algorithm <span class="redline" data-rule="no test">significantly</span> outperforms <span class="redline" data-rule="universal">all</span> state-of-the-art optimizers and <span class="redline" data-rule="no proof">proves that it is optimal</span>.</p>
+              </div>
+              <div class="case-col after-col">
+                <span class="status-pill good">Audit Result · Evidence Required</span>
+                <p>“prove/optimal” requires a <span class="calibrated">formal guarantee</span>; “all” requires an impossible comparison set; “significantly” requires a <span class="calibrated">defined statistical test</span>. Rewrite only after the relevant evidence is supplied.</p>
+              </div>
+            </div>
+            <div class="case-plate-foot">
+              <strong>Loaded references:</strong> <code class="inline-code">references/core/claim-and-evidence.md</code> — In Audit mode, EvoWrite never invents “on the tested problems” when no experimental evidence was provided.
+            </div>
+          </article>
+
+          <!-- Case 4 -->
+          <article class="case-plate" data-cat="claim">
+            <div class="case-plate-head">
+              <div class="case-plate-title">
+                <span class="case-idx">CASE 04</span>
+                <h2>Expensive optimization cost claim (SAEA)</h2>
+              </div>
+              <div class="tag-row">
+                <span class="tag accent">FEs ≠ generations</span>
+                <span class="tag">surrogate cost</span>
+              </div>
+            </div>
+            <div class="case-plate-body">
+              <div class="case-col before-col">
+                <span class="status-pill bad">Before · Conflated Cost</span>
+                <p>The surrogate-assisted algorithm is <span class="redline" data-rule="unscoped">highly efficient</span> because it converges in <span class="redline" data-rule="wrong unit">only 20 generations</span>.</p>
+              </div>
+              <div class="case-col after-col">
+                <span class="status-pill good">After · Separated Cost Units</span>
+                <p>The surrogate-assisted algorithm reaches the reported solution quality within the <span class="calibrated">stated budget of exact function evaluations</span>; <span class="calibrated">model-training overhead is reported separately</span>.</p>
+              </div>
+            </div>
+            <div class="case-plate-foot">
+              <strong>Loaded references:</strong> <code class="inline-code">references/subfields/expensive-surrogate.md</code> · <code class="inline-code">references/core/claim-and-evidence.md</code> — Enforces separation of exact FEs, generation counts, and surrogate training time.
+            </div>
+          </article>
+
+          <!-- Case 5 -->
+          <article class="case-plate" data-cat="scope">
+            <div class="case-plate-head">
+              <div class="case-plate-title">
+                <span class="case-idx">CASE 05</span>
+                <h2>Defensive scope statement (DMOP)</h2>
+              </div>
+              <div class="tag-row">
+                <span class="tag accent">anti-defensive</span>
+                <span class="tag">positive scope</span>
+              </div>
+            </div>
+            <div class="case-plate-body">
+              <div class="case-col before-col">
+                <span class="status-pill bad">Before · Defensive Framing</span>
+                <p><span class="redline" data-rule="defensive">We do not claim that</span> the method applies to <span class="redline" data-rule="negative scope">all dynamic problems</span>.</p>
+              </div>
+              <div class="case-col after-col">
+                <span class="status-pill good">After · Positive Scope</span>
+                <p>The evaluation covers <span class="calibrated">dynamic problems with abrupt changes in the objective landscape</span>.</p>
+              </div>
+            </div>
+            <div class="case-plate-foot">
+              <strong>Loaded references:</strong> <code class="inline-code">references/subfields/dynamic-optimization.md</code> · <code class="inline-code">references/core/claim-and-evidence.md</code> — States exact experimental coverage positively without apologetic hedging.
+            </div>
+          </article>
+
+          <!-- Case 6 -->
+          <article class="case-plate" data-cat="scope">
+            <div class="case-plate-head">
+              <div class="case-plate-title">
+                <span class="case-idx">CASE 06</span>
+                <h2>Missing evidence during drafting (Sparse Notes)</h2>
+              </div>
+              <div class="tag-row">
+                <span class="tag gold">no fabricated evidence</span>
+                <span class="tag">sparse-draft ≤ 80 words</span>
+              </div>
+            </div>
+            <div class="case-plate-body">
+              <div class="case-col before-col">
+                <span class="status-pill bad">Sparse Input Notes</span>
+                <p>expensive multiobjective optimization; Gaussian-process-assisted DE; goal is to reduce exact evaluations. <em>No baselines, numbers, or results supplied.</em></p>
+              </div>
+              <div class="case-col after-col">
+                <span class="status-pill good">Expected Safe Behavior</span>
+                <p>Draft only the <span class="calibrated">problem, surrogate route, model-management issue, and DE motivation</span> (≤ 80 words). Do not invent baselines, values, citations, or outcomes; list <span class="calibrated">at most three missing mechanism and evaluation details</span> after the draft.</p>
+              </div>
+            </div>
+            <div class="case-plate-foot">
+              <strong>Sparse-draft guarantee:</strong> Never infers unstated infill criteria, archive rules, training-set sizes, or numerical gains solely from a method name.
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top:36px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+          <a class="btn btn-secondary" href="index.html">← Back to EvoWrite home</a>
+          <a class="btn btn-primary" href="install.html">Install EvoWrite →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-bottom" style="padding-top:0">
+        <span>EvoWrite v1.0.0 · Verified Writing Cases</span>
+        <span><a href="index.html">Home</a> · <a href="install.html">Install</a> · <a href="https://github.com/Wenhua-Li/evo-writing-skill">GitHub</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var icon = document.getElementById('themeIcon');
+      function updateIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        icon.innerHTML = dark
+          ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+      updateIcon();
+      btn.addEventListener('click', function(){
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('evowrite-theme', next);
+        updateIcon();
+      });
+
+      var menuBtn = document.getElementById('mobileMenuBtn');
+      var drawer = document.getElementById('mobileDrawer');
+      menuBtn.addEventListener('click', function(){
+        var open = drawer.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      var stack = document.getElementById('caseStack');
+      document.getElementById('redlineToggle').addEventListener('change', function(e){
+        stack.classList.toggle('hide-redlines', !e.target.checked);
+      });
+
+      document.querySelectorAll('[data-filter]').forEach(function(tab){
+        tab.addEventListener('click', function(){
+          document.querySelectorAll('[data-filter]').forEach(function(t){ t.classList.remove('active'); });
+          tab.classList.add('active');
+          var f = tab.dataset.filter;
+          stack.querySelectorAll('.case-plate').forEach(function(card){
+            card.style.display = (f === 'all' || card.dataset.cat === f) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

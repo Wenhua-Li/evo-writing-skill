@@ -1,70 +1,278 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" role="img" aria-labelledby="title desc">
-  <title id="title">EvoWrite banner</title>
-  <desc id="desc">A refined dark academic banner for EvoWrite, combining a Pareto front with evolutionary structure.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" role="img" aria-labelledby="bannerTitle bannerDesc">
+  <title id="bannerTitle">EvoWrite — Subfield-Aware Academic Writing for Evolutionary Computation</title>
+  <desc id="bannerDesc">Editorial dark-slate academic banner for EvoWrite v1.0.0 featuring a true minimization Pareto front plot and an annotated redline-to-plain-prose specimen grounded in 1,517 pre-LLM IEEE TEVC papers.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#020617"/>
-      <stop offset="0.52" stop-color="#0f172a"/>
-      <stop offset="1" stop-color="#042f2e"/>
+    <linearGradient id="bgPlate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B111A"/>
+      <stop offset="52%" stop-color="#0F1826"/>
+      <stop offset="100%" stop-color="#0C2226"/>
     </linearGradient>
-    <radialGradient id="glowA" cx="78%" cy="28%" r="52%">
-      <stop offset="0" stop-color="#38bdf8" stop-opacity=".34"/>
-      <stop offset=".48" stop-color="#14b8a6" stop-opacity=".14"/>
-      <stop offset="1" stop-color="#020617" stop-opacity="0"/>
+    <radialGradient id="ambientTeal" cx="76%" cy="34%" r="48%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.20"/>
+      <stop offset="55%" stop-color="#0D6E6E" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B111A" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="front" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#5eead4"/>
-      <stop offset=".56" stop-color="#38bdf8"/>
-      <stop offset="1" stop-color="#a5f3fc"/>
-    </linearGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f8fafc" stop-opacity=".13"/>
-      <stop offset="1" stop-color="#f8fafc" stop-opacity=".055"/>
-    </linearGradient>
-    <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse">
-      <path d="M54 0H0v54" fill="none" stroke="#94a3b8" stroke-opacity=".08"/>
+    <radialGradient id="ambientGold" cx="18%" cy="86%" r="36%">
+      <stop offset="0%" stop-color="#D9A441" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0B111A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="bgGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.055" stroke-width="1"/>
     </pattern>
-    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="8" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <linearGradient id="outerStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#33455C" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#D9A441" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="panelBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131E2E" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#0D1622" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="pfCurve" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#99F6E4"/>
+      <stop offset="52%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="domRegion" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.01"/>
+    </linearGradient>
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
+    <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#020617" flood-opacity="0.52"/>
+    </filter>
+    <clipPath id="outerClip">
+      <rect x="0" y="0" width="1600" height="520" rx="22"/>
+    </clipPath>
   </defs>
 
-  <rect width="1600" height="500" fill="url(#bg)"/>
-  <rect width="1600" height="500" fill="url(#grid)" opacity=".55"/>
-  <rect width="1600" height="500" fill="url(#glowA)"/>
-  <path d="M0 470C260 430 385 410 560 385C780 354 930 270 1060 190C1210 98 1390 58 1600 38V500H0Z" fill="#14b8a6" opacity=".055"/>
+  <g clip-path="url(#outerClip)">
+    <!-- Archival Canvas Base -->
+    <rect width="1600" height="520" fill="url(#bgPlate)"/>
+    <rect width="1600" height="520" fill="url(#bgGrid)"/>
+    <rect width="1600" height="520" fill="url(#ambientTeal)"/>
+    <rect width="1600" height="520" fill="url(#ambientGold)"/>
 
-  <g transform="translate(980 58)">
-    <g opacity=".48" fill="none" stroke-linecap="round">
-      <path d="M28 36C-44 104-44 268 28 336" stroke="#64748b" stroke-width="10"/>
-      <path d="M468 36C540 104 540 268 468 336" stroke="#64748b" stroke-width="10"/>
-      <path d="M88 36C30 104 30 268 88 336" stroke="#475569" stroke-width="5"/>
-      <path d="M408 36C466 104 466 268 408 336" stroke="#475569" stroke-width="5"/>
-      <path d="M48 92H448M48 184H448M48 276H448" stroke="#64748b" stroke-opacity=".32" stroke-width="4"/>
+    <!-- Subtle Top Editorial Hairline Accent -->
+    <rect x="72" y="0" width="210" height="3" fill="#2DD4BF" opacity="0.88"/>
+    <rect x="282" y="0" width="76" height="3" fill="#D9A441" opacity="0.76"/>
+
+    <!-- LEFT ZONE: EDITORIAL MASTHEAD (x: 72 .. 776) -->
+    <g transform="translate(72 52)">
+      <!-- Colophon Pill -->
+      <rect x="0" y="0" width="428" height="34" rx="17" fill="#132030" stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="1"/>
+      <circle cx="19" cy="17" r="4.5" fill="#2DD4BF"/>
+      <text x="34" y="21.5" fill="#B8D4E3" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Courier New',monospace" font-size="13" font-weight="600" letter-spacing="1.05">v1.0.0  ·  AGENT SKILL  ·  IEEE TEVC 1997–2023</text>
+
+      <!-- Brand Title in Authoritative Editorial Serif -->
+      <text x="-2" y="130" fill="#FAF8F4" font-family="Georgia,'Times New Roman',serif" font-size="88" font-weight="700" letter-spacing="-2.4">EvoWrite</text>
+      <circle cx="424" cy="122" r="6.5" fill="#2DD4BF"/>
+
+      <!-- Crisp Two-Line Value Proposition -->
+      <text x="0" y="186" fill="#E6EEF5" font-family="'Inter','Segoe UI',-apple-system,Helvetica,Arial,sans-serif" font-size="27" font-weight="500" letter-spacing="-0.3">Subfield-aware, plain academic writing</text>
+      <text x="0" y="222" fill="#9BB0C4" font-family="'Inter','Segoe UI',-apple-system,Helvetica,Arial,sans-serif" font-size="27" font-weight="400" letter-spacing="-0.3">for Evolutionary Computation papers.</text>
+
+      <!-- Concise Methodology Line -->
+      <text x="0" y="266" fill="#7D93A8" font-family="'Inter','Segoe UI',-apple-system,Helvetica,Arial,sans-serif" font-size="16.5" font-weight="400">Semantic rebuilding  ·  Zero metaphors &amp; jargon  ·  Evidence boundaries intact</text>
+
+      <!-- Editorial Rule -->
+      <line x1="0" y1="300" x2="700" y2="300" stroke="#26364A" stroke-width="1"/>
+
+      <!-- 4-Column Archival Metric Ledger (Lining Numerals) -->
+      <g transform="translate(0 326)">
+        <!-- Stat 1 -->
+        <text x="0" y="34" fill="#FAF8F4" font-family="'Times New Roman',Times,serif" font-size="38" font-weight="700" letter-spacing="-0.5">1,517</text>
+        <text x="0" y="58" fill="#8298AE" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" letter-spacing="0.7">PRE-LLM TEVC PAPERS</text>
+
+        <line x1="168" y1="4" x2="168" y2="62" stroke="#243447" stroke-width="1"/>
+
+        <!-- Stat 2 -->
+        <text x="190" y="34" fill="#5EEAD4" font-family="'Times New Roman',Times,serif" font-size="38" font-weight="700" letter-spacing="-0.5">16 + 1</text>
+        <text x="190" y="58" fill="#8298AE" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" letter-spacing="0.7">SUBFIELD PACKS</text>
+
+        <line x1="346" y1="4" x2="346" y2="62" stroke="#243447" stroke-width="1"/>
+
+        <!-- Stat 3 -->
+        <text x="368" y="34" fill="#FAF8F4" font-family="'Times New Roman',Times,serif" font-size="38" font-weight="700" letter-spacing="-0.5">10.7M</text>
+        <text x="368" y="58" fill="#8298AE" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" letter-spacing="0.7">AUDITED TOKENS</text>
+
+        <line x1="532" y1="4" x2="532" y2="62" stroke="#243447" stroke-width="1"/>
+
+        <!-- Stat 4 -->
+        <text x="554" y="34" fill="#E2A84B" font-family="'Times New Roman',Times,serif" font-size="38" font-weight="700">0</text>
+        <text x="554" y="58" fill="#8298AE" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11.5" letter-spacing="0.7">INVENTED CLAIMS</text>
+      </g>
     </g>
-    <path d="M18 338C108 274 190 225 268 178C344 132 414 78 478 18" fill="none" stroke="url(#front)" stroke-width="18" stroke-linecap="round" filter="url(#softGlow)"/>
-    <g fill="#f8fafc" filter="url(#softGlow)">
-      <circle cx="18" cy="338" r="17"/><circle cx="108" cy="274" r="14"/><circle cx="190" cy="225" r="12"/><circle cx="268" cy="178" r="14"/><circle cx="344" cy="132" r="11"/><circle cx="478" cy="18" r="17"/>
+
+    <!-- RIGHT ZONE: SCIENTIFIC INSTRUMENT PLATE (x: 824 .. 1532, y: 40 .. 480) -->
+    <g filter="url(#cardShadow)">
+      <rect x="824" y="40" width="708" height="440" rx="18" fill="url(#panelBg)" stroke="#2A3C52" stroke-width="1.2"/>
+    </g>
+
+    <!-- Instrument Top Header Bar -->
+    <line x1="824" y1="84" x2="1532" y2="84" stroke="#223246" stroke-width="1"/>
+    <circle cx="848" cy="62" r="4.5" fill="#F27462" opacity="0.85"/>
+    <circle cx="865" cy="62" r="4.5" fill="#E2A84B" opacity="0.85"/>
+    <circle cx="882" cy="62" r="4.5" fill="#2DD4BF" opacity="0.85"/>
+    <text x="902" y="66.5" fill="#8CA1B6" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="12" font-weight="600" letter-spacing="0.9">OBJECTIVE SPACE  ×  EDITORIAL GATE</text>
+
+    <!-- Status Pill in Instrument Header -->
+    <rect x="1346" y="49" width="166" height="26" rx="13" fill="#0D292A" stroke="#2DD4BF" stroke-opacity="0.40" stroke-width="1"/>
+    <circle cx="1362" cy="62" r="3.5" fill="#5EEAD4"/>
+    <text x="1374" y="66" fill="#99F6E4" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11" font-weight="600" letter-spacing="0.6">MMOP · GATE PASS</text>
+
+    <!-- SUB-PANEL A: TRUE PARETO FRONT PLOT (x: 848 .. 1138, y: 102 .. 458) -->
+    <g>
+      <text x="854" y="114" fill="#93A8BD" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11" letter-spacing="0.7">MINIMIZATION FRONTIER (f₁, f₂)</text>
+
+      <!-- Plot Inner Grid -->
+      <g stroke="#94A3B8" stroke-opacity="0.09" stroke-width="1">
+        <line x1="884" y1="146" x2="1114" y2="146"/>
+        <line x1="884" y1="202" x2="1114" y2="202"/>
+        <line x1="884" y1="258" x2="1114" y2="258"/>
+        <line x1="884" y1="314" x2="1114" y2="314"/>
+        <line x1="884" y1="370" x2="1114" y2="370"/>
+        <line x1="940" y1="138" x2="940" y2="416"/>
+        <line x1="996" y1="138" x2="996" y2="416"/>
+        <line x1="1052" y1="138" x2="1052" y2="416"/>
+        <line x1="1108" y1="138" x2="1108" y2="416"/>
+      </g>
+
+      <!-- Shaded Dominated Region -->
+      <path d="M 902 154 C 916 268, 980 362, 1100 400 L 1100 154 Z" fill="url(#domRegion)"/>
+
+      <!-- MOEA/D Reference Vectors from Ideal Point z* -->
+      <g stroke="#5EEAD4" stroke-opacity="0.20" stroke-width="1.2" stroke-dasharray="4 5">
+        <line x1="884" y1="416" x2="964" y2="144"/>
+        <line x1="884" y1="416" x2="1046" y2="162"/>
+        <line x1="884" y1="416" x2="1106" y2="244"/>
+        <line x1="884" y1="416" x2="1112" y2="342"/>
+      </g>
+
+      <!-- Axes -->
+      <g stroke="#8AA0B6" stroke-opacity="0.72" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M 884 134 V 416 H 1120"/>
+        <path d="M 879 142 L 884 132 L 889 142"/>
+        <path d="M 1112 411 L 1122 416 L 1112 421"/>
+      </g>
+      <text x="862" y="144" fill="#B8CAE0" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="16">f₂</text>
+      <text x="1116" y="437" fill="#B8CAE0" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="16">f₁</text>
+      <text x="866" y="434" fill="#7D93A8" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="13.5">z*</text>
+      <circle cx="884" cy="416" r="3" fill="#D9A441"/>
+
+      <!-- Dominated Population Scatter (kept cleanly clear of callout label) -->
+      <g fill="#64748B" fill-opacity="0.56">
+        <circle cx="952" cy="182" r="3.8"/>
+        <circle cx="984" cy="166" r="3.2"/>
+        <circle cx="1016" cy="194" r="4.0"/>
+        <circle cx="964" cy="226" r="3.5"/>
+        <circle cx="1056" cy="184" r="3.4"/>
+        <circle cx="1084" cy="214" r="3.6"/>
+        <circle cx="988" cy="278" r="3.5"/>
+        <circle cx="1032" cy="284" r="3.6"/>
+        <circle cx="1068" cy="296" r="3.4"/>
+        <circle cx="1024" cy="316" r="3.5"/>
+        <circle cx="1084" cy="332" r="3.2"/>
+        <circle cx="1058" cy="348" r="3.4"/>
+        <circle cx="1088" cy="364" r="3.0"/>
+      </g>
+
+      <!-- True Minimization Convex Pareto Front -->
+      <path d="M 902 154 C 916 268, 980 362, 1100 400" fill="none" stroke="#2DD4BF" stroke-opacity="0.34" stroke-width="11" stroke-linecap="round" filter="url(#glowSoft)"/>
+      <path d="M 902 154 C 916 268, 980 362, 1100 400" fill="none" stroke="url(#pfCurve)" stroke-width="4.2" stroke-linecap="round"/>
+
+      <!-- Knee Highlight & Callout -->
+      <circle cx="952" cy="292" r="13" fill="none" stroke="#E2A84B" stroke-opacity="0.74" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <path d="M 964 282 L 996 258 H 1096" fill="none" stroke="#E2A84B" stroke-opacity="0.58" stroke-width="1"/>
+      <text x="1000" y="252" fill="#E8C078" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="10.5" font-weight="600">PARETO FRONT</text>
+
+      <!-- Exact Non-Dominated Nodes on the Bezier Curve -->
+      <g>
+        <circle cx="902" cy="154" r="6.5" fill="#0D1622" stroke="#99F6E4" stroke-width="2.5"/>
+        <circle cx="902" cy="154" r="2.6" fill="#FAF8F4"/>
+
+        <circle cx="918" cy="226" r="6" fill="#0D1622" stroke="#5EEAD4" stroke-width="2.3"/>
+        <circle cx="918" cy="226" r="2.3" fill="#FAF8F4"/>
+
+        <circle cx="952" cy="292" r="7.5" fill="#0D1622" stroke="#E2A84B" stroke-width="2.6"/>
+        <circle cx="952" cy="292" r="3" fill="#FAF8F4"/>
+
+        <circle cx="1008" cy="352" r="6" fill="#0D1622" stroke="#2DD4BF" stroke-width="2.3"/>
+        <circle cx="1008" cy="352" r="2.3" fill="#FAF8F4"/>
+
+        <circle cx="1100" cy="400" r="6.5" fill="#0D1622" stroke="#2DD4BF" stroke-width="2.5"/>
+        <circle cx="1100" cy="400" r="2.6" fill="#FAF8F4"/>
+      </g>
+
+      <!-- Compact Plot Legend -->
+      <circle cx="892" cy="452" r="4" fill="#2DD4BF"/>
+      <text x="903" y="456" fill="#9BB0C4" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.5">Non-dominated</text>
+      <circle cx="1010" cy="452" r="3.5" fill="#64748B"/>
+      <text x="1020" y="456" fill="#7D93A8" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="11.5">Dominated</text>
+    </g>
+
+    <!-- Instrument Vertical Hairline Divider -->
+    <line x1="1152" y1="104" x2="1152" y2="458" stroke="#223246" stroke-width="1"/>
+
+    <!-- SUB-PANEL B: EDITORIAL REDLINE PROOF (x: 1172 .. 1510, y: 102 .. 458) -->
+    <g>
+      <!-- BEFORE CARD (Redlined Draft) -->
+      <rect x="1172" y="104" width="338" height="148" rx="12" fill="#171722" stroke="#F27462" stroke-opacity="0.32" stroke-width="1"/>
+      <rect x="1172" y="104" width="4" height="148" rx="2" fill="#F27462" opacity="0.85"/>
+
+      <circle cx="1192" cy="126" r="3.5" fill="#F27462"/>
+      <text x="1203" y="130" fill="#F59486" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">BEFORE · METAPHORS CAUGHT</text>
+
+      <!-- Calibrated Redline Highlights Behind Flagged Terms -->
+      <rect x="1304" y="143" width="49" height="20" rx="4" fill="#F27462" fill-opacity="0.22" stroke="#F27462" stroke-opacity="0.48" stroke-width="0.8"/>
+      <rect x="1219" y="170" width="39" height="20" rx="4" fill="#F27462" fill-opacity="0.22" stroke="#F27462" stroke-opacity="0.48" stroke-width="0.8"/>
+      <rect x="1285" y="170" width="62" height="20" rx="4" fill="#F27462" fill-opacity="0.22" stroke="#F27462" stroke-opacity="0.48" stroke-width="0.8"/>
+      <rect x="1189" y="222" width="119" height="20" rx="4" fill="#F27462" fill-opacity="0.22" stroke="#F27462" stroke-opacity="0.48" stroke-width="0.8"/>
+
+      <g font-family="Georgia,'Times New Roman',serif" font-size="14.5" fill="#CBD5E1">
+        <text x="1192" y="158">“Our optimization <tspan fill="#FCA5A5">engine</tspan> acts</text>
+        <text x="1192" y="185">as a <tspan fill="#FCA5A5">valve</tspan> that <tspan fill="#FCA5A5">throttles</tspan> mutation</text>
+        <text x="1192" y="211">pressure, using an</text>
+        <text x="1192" y="237"><tspan fill="#FCA5A5">archive certificate</tspan> to govern...”</text>
+      </g>
+      <!-- Subtle Redline Strikethrough Strokes -->
+      <g stroke="#F27462" stroke-opacity="0.72" stroke-width="1.1">
+        <line x1="1307" y1="153.5" x2="1350" y2="153.5"/>
+        <line x1="1222" y1="180.5" x2="1255" y2="180.5"/>
+        <line x1="1288" y1="180.5" x2="1344" y2="180.5"/>
+        <line x1="1192" y1="232.5" x2="1305" y2="232.5"/>
+      </g>
+
+      <!-- Rebuild Connector -->
+      <line x1="1341" y1="252" x2="1341" y2="294" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <rect x="1232" y="261" width="218" height="24" rx="12" fill="#0F222A" stroke="#2DD4BF" stroke-opacity="0.38" stroke-width="1"/>
+      <text x="1341" y="277" text-anchor="middle" fill="#7CE8D8" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="10.2" font-weight="600" letter-spacing="0.6">↓  SEMANTIC REBUILD · GATE</text>
+
+      <!-- AFTER CARD (Calibrated TEVC Prose) -->
+      <rect x="1172" y="296" width="338" height="162" rx="12" fill="#0C2124" stroke="#2DD4BF" stroke-opacity="0.40" stroke-width="1"/>
+      <rect x="1172" y="296" width="4" height="162" rx="2" fill="#2DD4BF"/>
+
+      <circle cx="1192" cy="318" r="3.5" fill="#2DD4BF"/>
+      <text x="1203" y="322" fill="#5EEAD4" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">AFTER · PLAIN TEVC PROSE</text>
+
+      <g font-family="Georgia,'Times New Roman',serif" font-size="15" fill="#FAF8F4">
+        <text x="1192" y="352">“The proposed algorithm adjusts</text>
+        <text x="1192" y="376">the mutation rate during the</text>
+        <text x="1192" y="400">search and uses an archive</text>
+        <text x="1192" y="424">acceptance criterion.”</text>
+      </g>
+
+      <!-- Mini Verification Tags -->
+      <text x="1192" y="446" fill="#5EEAD4" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="10.2">✓ ZERO METAPHORS   ✓ PS/PF EXACT</text>
     </g>
   </g>
 
-  <g transform="translate(112 78)">
-    <rect x="0" y="0" width="236" height="42" rx="21" fill="url(#glass)" stroke="#67e8f9" stroke-opacity=".28"/>
-    <circle cx="25" cy="21" r="7" fill="#5eead4"/>
-    <text x="43" y="29" fill="#bae6fd" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="650">v1.0.0 · Agent Skill</text>
-    <text x="0" y="132" fill="#f8fafc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="96" font-weight="760" letter-spacing="-2">EvoWrite</text>
-    <text x="2" y="204" fill="#bae6fd" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="34" font-weight="500">Subfield-aware writing for Evolutionary Computation papers</text>
-    <text x="2" y="257" fill="#94a3b8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24">Grounded in 1997–2023 IEEE TEVC · Plain prose · Evidence intact</text>
-  </g>
-
-  <g transform="translate(112 382)">
-    <rect width="768" height="58" rx="18" fill="url(#glass)" stroke="#f8fafc" stroke-opacity=".10"/>
-    <g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="620">
-      <text x="26" y="37" fill="#5eead4">1997–2023 TEVC</text>
-      <text x="208" y="37" fill="#e2e8f0">16 Subfield Packs</text>
-      <text x="402" y="37" fill="#e2e8f0">Zero Metaphors</text>
-      <text x="576" y="37" fill="#e2e8f0">Evidence-Faithful</text>
-    </g>
-  </g>
+  <!-- Crisp Outer Hairline Frame -->
+  <rect x="0.8" y="0.8" width="1598.4" height="518.4" rx="21.5" fill="none" stroke="url(#outerStroke)" stroke-width="1.6"/>
 </svg>

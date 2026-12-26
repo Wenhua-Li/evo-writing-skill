@@ -1,8 +1,211 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Install EvoWrite</title><style>body{margin:0;background:#020617;color:#e2e8f0;font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.65}.wrap{max-width:900px;margin:auto;padding:48px 24px}h1{font-size:52px;margin:0 0 8px}h2{margin-top:34px}.muted{color:#94a3b8}.card{background:#0f172a;border:1px solid #1e293b;border-radius:22px;padding:24px;margin:20px 0}pre{background:#020617;border:1px solid #1e293b;border-radius:14px;padding:16px;overflow:auto}code{color:#d1fae5}a{color:#7dd3fc}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #1e293b;text-align:left}</style></head><body><main class="wrap"><p><a href="index.html">← EvoWrite home</a></p><h1>Install EvoWrite</h1><p class="muted">Choose the installation path that matches your agent. The installed directory is named <code>evo-write</code>.</p>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install EvoWrite — v1.0.0</title>
+  <meta name="description" content="Install EvoWrite v1.0.0 for Claude Code, Codex, Kimi Code, or any Agent Skills environment, and verify your installation with --doctor.">
+  <meta property="og:title" content="Install EvoWrite — v1.0.0">
+  <meta property="og:image" content="assets/social-preview.png">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){
+      var p = new URLSearchParams(location.search).get('theme');
+      var t = (p === 'dark' || p === 'light') ? p : localStorage.getItem('evowrite-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="EvoWrite home">
+        <img src="assets/logo.svg" alt="EvoWrite emblem" width="34" height="34">
+        <span>EvoWrite</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
 
-<section class="card"><h2>Skills CLI</h2><pre><code>npx skills add Wenhua-Li/evo-writing-skill</code></pre></section>
-<section class="card"><h2>Bash</h2><pre><code>curl -fsSL https://raw.githubusercontent.com/Wenhua-Li/evo-writing-skill/main/install.sh | bash</code></pre><p class="muted">Useful options: <code>--agent claude</code>, <code>--agent codex</code>, <code>--agent kimi</code>, <code>--ref v1.0.0</code>, <code>--force</code>, <code>--doctor</code>.</p></section>
-<section class="card"><h2>Windows PowerShell</h2><pre><code>iwr https://raw.githubusercontent.com/Wenhua-Li/evo-writing-skill/main/install.ps1 | iex</code></pre></section>
-<section class="card"><h2>Default destinations</h2><table><tr><th>Agent</th><th>Destination</th></tr><tr><td>Claude Code</td><td><code>~/.claude/skills/evo-write</code></td></tr><tr><td>Codex / Kimi Code / generic</td><td><code>~/.agents/skills/evo-write</code></td></tr></table></section>
-<section class="card"><h2>Verify</h2><pre><code>./install.sh --doctor --dest ~/.agents/skills</code></pre><pre><code>.\install.ps1 -Doctor -Dest "$HOME\.agents\skills"</code></pre><p>Then ask:</p><pre><code>Use evo-write. Rewrite this paragraph to remove AI phrasing, metaphors, and engineering jargon. Return only the revised English.</code></pre></section>
-</main></body></html>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#subfields">16 Subfields</a>
+        <a href="index.html#workflow">Pipeline</a>
+        <a href="cases.html">All Cases</a>
+        <a href="install.html" class="active">Install</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle Light / Dark theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a class="nav-gh" href="https://github.com/Wenhua-Li/evo-writing-skill" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html">Home</a>
+      <a href="cases.html">All Writing Cases</a>
+      <a href="install.html">Installation Guide</a>
+      <a href="https://github.com/Wenhua-Li/evo-writing-skill">GitHub Repository</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-backdrop page-hero">
+      <div class="wrap">
+        <div class="breadcrumb">
+          <a href="index.html">← EvoWrite Home</a>
+          <span>/</span>
+          <span>Installation</span>
+        </div>
+        <h1 class="page-title">Install EvoWrite.</h1>
+        <p class="page-lead">Choose the installation path that matches your agent environment. The installed skill directory is named <code class="inline-code">evo-write</code> and requires zero external runtime dependencies.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="install-cards-grid">
+          <article class="install-card">
+            <div class="install-card-head">
+              <h2>Skills CLI</h2>
+              <span class="tag accent">Recommended</span>
+            </div>
+            <p style="margin:0;color:var(--ink-secondary);font-size:14.5px">Universal Agent Skills installer compatible with Claude Code, Codex, Kimi Code, and more.</p>
+            <pre class="cmd"><code>npx skills add Wenhua-Li/evo-writing-skill</code><button class="copy-btn" type="button" data-copy="npx skills add Wenhua-Li/evo-writing-skill">Copy</button></pre>
+          </article>
+
+          <article class="install-card">
+            <div class="install-card-head">
+              <h2>Windows PowerShell</h2>
+              <span class="tag">Windows</span>
+            </div>
+            <p style="margin:0;color:var(--ink-secondary);font-size:14.5px">One-line installer for PowerShell with release-asset fallback for restricted networks.</p>
+            <pre class="cmd"><code>iwr https://raw.githubusercontent.com/Wenhua-Li/evo-writing-skill/main/install.ps1 | iex</code><button class="copy-btn" type="button" data-copy="iwr https://raw.githubusercontent.com/Wenhua-Li/evo-writing-skill/main/install.ps1 | iex">Copy</button></pre>
+          </article>
+
+          <article class="install-card full">
+            <div class="install-card-head">
+              <h2>Bash Installer (macOS / Linux / WSL)</h2>
+              <span class="tag">Shell Script</span>
+            </div>
+            <pre class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/Wenhua-Li/evo-writing-skill/main/install.sh | bash</code><button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/Wenhua-Li/evo-writing-skill/main/install.sh | bash">Copy</button></pre>
+            <p style="margin:0;color:var(--ink-secondary);font-size:14px">
+              Useful options: <code class="inline-code">--agent claude</code> · <code class="inline-code">--agent codex</code> · <code class="inline-code">--agent kimi</code> · <code class="inline-code">--ref v1.0.0</code> · <code class="inline-code">--force</code> · <code class="inline-code">--doctor</code>
+            </p>
+          </article>
+
+          <article class="install-card">
+            <div class="install-card-head">
+              <h2>Default Destinations</h2>
+              <span class="tag">Manifest Verified</span>
+            </div>
+            <table class="dest-table">
+              <thead>
+                <tr>
+                  <th>Agent</th>
+                  <th>Destination Directory</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Claude Code</strong></td>
+                  <td><code class="inline-code">~/.claude/skills/evo-write</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Codex / Kimi Code / Generic</strong></td>
+                  <td><code class="inline-code">~/.agents/skills/evo-write</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="install-card">
+            <div class="install-card-head">
+              <h2>Manual Git Install</h2>
+              <span class="tag">Offline Friendly</span>
+            </div>
+            <p style="margin:0;color:var(--ink-secondary);font-size:14.5px">Clone the repository and copy <code class="inline-code">SKILL.md</code> plus <code class="inline-code">references/</code> into your skills directory as <code class="inline-code">evo-write/</code>.</p>
+            <pre class="cmd"><code>git clone https://github.com/Wenhua-Li/evo-writing-skill.git</code><button class="copy-btn" type="button" data-copy="git clone https://github.com/Wenhua-Li/evo-writing-skill.git">Copy</button></pre>
+          </article>
+
+          <article class="install-card full">
+            <div class="install-card-head">
+              <h2>Verify Installation &amp; Run First Rewrite</h2>
+              <span class="tag accent">Doctor Check</span>
+            </div>
+            <p style="margin:0;color:var(--ink-secondary);font-size:14.5px">Confirm that <code class="inline-code">SKILL.md</code>, all 4 core files, and all 16 subfield packs are present:</p>
+            <pre class="cmd"><code>./install.sh --doctor --dest ~/.agents/skills</code><button class="copy-btn" type="button" data-copy="./install.sh --doctor --dest ~/.agents/skills">Copy</button></pre>
+            <pre class="cmd"><code>.\install.ps1 -Doctor -Dest "$HOME\.agents\skills"</code><button class="copy-btn" type="button" data-copy=".\install.ps1 -Doctor -Dest &quot;$HOME\.agents\skills&quot;">Copy</button></pre>
+            <p style="margin:6px 0 0;color:var(--ink-secondary);font-size:14.5px">Then ask your agent:</p>
+            <pre class="cmd"><code>Use evo-write. Rewrite this paragraph to remove AI phrasing, metaphors, and engineering jargon. Return only the revised English.</code><button class="copy-btn" type="button" data-copy="Use evo-write. Rewrite this paragraph to remove AI phrasing, metaphors, and engineering jargon. Return only the revised English.">Copy</button></pre>
+          </article>
+        </div>
+
+        <div style="margin-top:36px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+          <a class="btn btn-secondary" href="index.html">← Back to EvoWrite home</a>
+          <a class="btn btn-primary" href="cases.html">Explore Writing Cases →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-bottom" style="padding-top:0">
+        <span>EvoWrite v1.0.0 · Installation &amp; Verification Guide</span>
+        <span><a href="index.html">Home</a> · <a href="cases.html">Cases</a> · <a href="https://github.com/Wenhua-Li/evo-writing-skill">GitHub</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var icon = document.getElementById('themeIcon');
+      function updateIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        icon.innerHTML = dark
+          ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+      updateIcon();
+      btn.addEventListener('click', function(){
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('evowrite-theme', next);
+        updateIcon();
+      });
+
+      var menuBtn = document.getElementById('mobileMenuBtn');
+      var drawer = document.getElementById('mobileDrawer');
+      menuBtn.addEventListener('click', function(){
+        var open = drawer.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      document.querySelectorAll('[data-copy]').forEach(function(b){
+        b.addEventListener('click', function(){
+          var orig = b.textContent;
+          navigator.clipboard.writeText(b.dataset.copy).then(function(){
+            b.textContent = 'Copied ✓';
+            b.classList.add('copied');
+            setTimeout(function(){ b.textContent = orig; b.classList.remove('copied'); }, 1500);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

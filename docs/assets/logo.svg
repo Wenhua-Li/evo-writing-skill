@@ -1,19 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">EvoWrite logo</title>
-  <desc id="desc">EvoWrite mark with a Pareto front and evolutionary helix.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">EvoWrite Emblem</title>
+  <desc id="logoDesc">EvoWrite academic mark showing a minimization Pareto front with reference vectors and non-dominated solutions.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#020617"/><stop offset="1" stop-color="#134e4a"/></linearGradient>
-    <linearGradient id="front" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="tileBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E1724"/>
+      <stop offset="55%" stop-color="#0C131D"/>
+      <stop offset="100%" stop-color="#0C2225"/>
+    </linearGradient>
+    <radialGradient id="tileGlow" cx="30%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.16"/>
+      <stop offset="58%" stop-color="#0D6E6E" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0C131D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tileBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#33455C" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#D9A441" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="pfStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#99F6E4"/>
+      <stop offset="50%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="domFill" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.01"/>
+    </linearGradient>
+    <filter id="pfGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <rect width="512" height="512" rx="118" fill="url(#bg)"/>
-  <g opacity=".18" stroke="#94a3b8" fill="none">
-    <path d="M126 118c-60 58-60 218 0 276M386 118c60 58 60 218 0 276"/>
-    <path d="M164 118c-38 58-38 218 0 276M348 118c38 58 38 218 0 276"/>
+
+  <!-- Archival Obsidian Tile -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#tileBg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#tileGlow)"/>
+  <rect x="19" y="19" width="474" height="474" rx="109" fill="none" stroke="url(#tileBorder)" stroke-width="3"/>
+
+  <!-- Subtle Objective-Space Grid -->
+  <g stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1.5">
+    <line x1="190" y1="110" x2="190" y2="394"/>
+    <line x1="262" y1="110" x2="262" y2="394"/>
+    <line x1="334" y1="110" x2="334" y2="394"/>
+    <line x1="118" y1="180" x2="402" y2="180"/>
+    <line x1="118" y1="252" x2="402" y2="252"/>
+    <line x1="118" y1="324" x2="402" y2="324"/>
   </g>
-  <path d="M116 382C184 320 242 275 302 220C348 178 382 142 404 112" fill="none" stroke="url(#front)" stroke-width="24" stroke-linecap="round" filter="url(#glow)"/>
-  <g fill="#f8fafc" filter="url(#glow)">
-    <circle cx="116" cy="382" r="19"/><circle cx="184" cy="320" r="16"/><circle cx="242" cy="275" r="14"/><circle cx="302" cy="220" r="15"/><circle cx="404" cy="112" r="19"/>
+
+  <!-- Subtle Feasible Dominated Region Shading -->
+  <path d="M 138 134 C 154 248, 224 334, 382 372 L 382 134 Z" fill="url(#domFill)"/>
+
+  <!-- Reference Vectors from Ideal Point z* -->
+  <g stroke="#5EEAD4" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round">
+    <line x1="118" y1="394" x2="216" y2="122"/>
+    <line x1="118" y1="394" x2="356" y2="156"/>
+    <line x1="118" y1="394" x2="392" y2="294"/>
   </g>
-  <text x="256" y="452" text-anchor="middle" fill="#bae6fd" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="42" font-weight="700">EvoWrite</text>
+
+  <!-- Coordinate Axes f1, f2 -->
+  <g stroke="#94A3B8" stroke-opacity="0.58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 118 106 V 394 H 406"/>
+    <path d="M 108 119 L 118 104 L 128 119"/>
+    <path d="M 393 384 L 408 394 L 393 404"/>
+  </g>
+
+  <!-- Dominated Candidate Population Solutions -->
+  <g fill="#64748B" fill-opacity="0.52">
+    <circle cx="222" cy="176" r="8"/>
+    <circle cx="272" cy="144" r="6.5"/>
+    <circle cx="318" cy="186" r="8.5"/>
+    <circle cx="268" cy="232" r="7"/>
+    <circle cx="358" cy="238" r="7.5"/>
+    <circle cx="330" cy="284" r="6.5"/>
+    <circle cx="374" cy="306" r="6"/>
+  </g>
+
+  <!-- True Convex Minimization Pareto Front -->
+  <path d="M 138 134 C 154 248, 224 334, 382 372" fill="none" stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="26" stroke-linecap="round" filter="url(#pfGlow)"/>
+  <path d="M 138 134 C 154 248, 224 334, 382 372" fill="none" stroke="url(#pfStroke)" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Knee Point Archival Brass Accent Ring -->
+  <circle cx="207" cy="282" r="28" fill="none" stroke="#D9A441" stroke-opacity="0.65" stroke-width="3.5" stroke-dasharray="5 5"/>
+
+  <!-- Exact Non-Dominated Pareto-Optimal Nodes -->
+  <g>
+    <circle cx="138" cy="134" r="15" fill="#0C131D" stroke="#99F6E4" stroke-width="5"/>
+    <circle cx="138" cy="134" r="6.5" fill="#F8FAFC"/>
+
+    <circle cx="161" cy="214" r="13.5" fill="#0C131D" stroke="#5EEAD4" stroke-width="4.5"/>
+    <circle cx="161" cy="214" r="5.5" fill="#F8FAFC"/>
+
+    <circle cx="207" cy="282" r="17" fill="#0C131D" stroke="#D9A441" stroke-width="5"/>
+    <circle cx="207" cy="282" r="7.5" fill="#FAF8F4"/>
+
+    <circle cx="280" cy="335" r="13.5" fill="#0C131D" stroke="#2DD4BF" stroke-width="4.5"/>
+    <circle cx="280" cy="335" r="5.5" fill="#F8FAFC"/>
+
+    <circle cx="382" cy="372" r="15" fill="#0C131D" stroke="#2DD4BF" stroke-width="5"/>
+    <circle cx="382" cy="372" r="6.5" fill="#F8FAFC"/>
+  </g>
 </svg>

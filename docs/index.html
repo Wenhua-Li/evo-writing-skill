@@ -5,109 +5,976 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EvoWrite — Subfield-Aware Academic Writing for Evolutionary Computation</title>
   <meta name="description" content="Subfield-aware Agent Skill for plain, evidence-faithful Evolutionary Computation paper writing, grounded in 1,517 pre-LLM IEEE TEVC papers (1997–2023).">
-  <style>
-    :root{--bg:#020617;--panel:#0f172a;--panel2:#111827;--text:#e2e8f0;--muted:#94a3b8;--teal:#14b8a6;--cyan:#38bdf8;--line:#1e293b;--soft:#5eead4;--radius:24px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#134e4a66,transparent 34%),radial-gradient(circle at 8% 20%,#38bdf820,transparent 28%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.65}
-    a{color:#7dd3fc;text-decoration:none}a:hover{color:#a5f3fc}.wrap{max-width:1180px;margin:auto;padding:0 24px}.nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px);background:#020617d9;border-bottom:1px solid var(--line)}
-    .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}.brand img{width:34px;height:34px;border-radius:10px}.links{display:flex;gap:22px;color:var(--muted);font-size:14px}.links a{color:var(--muted)}
-    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:86px 0 64px}.pill{display:inline-flex;gap:10px;align-items:center;padding:8px 14px;border:1px solid #14b8a655;border-radius:999px;background:#14b8a614;color:#99f6e4;font-size:14px}.pill:before{content:"";width:8px;height:8px;border-radius:99px;background:var(--soft);box-shadow:0 0 16px var(--soft)}
-    h1{font-size:72px;line-height:.98;letter-spacing:-3px;margin:24px 0 22px}.lead{font-size:25px;color:#bae6fd;max-width:720px}.muted{color:var(--muted)}.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:14px;font-weight:750;border:1px solid transparent;transition:.2s}.btn.primary{background:linear-gradient(90deg,var(--teal),var(--cyan));color:#02131c}.btn.secondary{border-color:var(--line);background:#0f172acc;color:var(--text)}.btn:hover{transform:translateY(-2px);box-shadow:0 16px 42px #14b8a622}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}.stat{padding:18px;border:1px solid var(--line);border-radius:18px;background:#0f172ab8}.stat b{display:block;font-size:26px;color:#f8fafc}.stat span{font-size:13px;color:var(--muted)}
-    .heroCard{position:relative;border:1px solid #38bdf833;border-radius:32px;padding:26px;background:linear-gradient(145deg,#0f172ae6,#042f2e99);box-shadow:0 30px 90px #0009;overflow:hidden}.heroCard:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 180deg,transparent,#38bdf822,transparent,#14b8a622,transparent);animation:spin 16s linear infinite;opacity:.5}.heroCard>*{position:relative}.heroCard img{width:100%;display:block;border-radius:22px;border:1px solid #ffffff14}.chip{display:inline-block;margin:12px 10px 0 0;padding:8px 12px;border-radius:999px;background:#02061799;border:1px solid var(--line);color:#cbd5e1;font-size:13px}
-    section{padding:58px 0}.sectionTitle{font-size:38px;letter-spacing:-1px;margin:0 0 12px}.sectionLead{color:var(--muted);max-width:760px}.card{background:#0f172ad9;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 18px 60px #0005}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .tabs{display:flex;gap:10px;margin:20px 0}.tab{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:#020617;color:var(--muted);cursor:pointer}.tab.active{background:#14b8a622;color:#99f6e4;border-color:#14b8a666}.quote{font-family:ui-serif,Georgia,serif;font-size:18px}.bad{color:#cbd5e1}.good{color:#f8fafc}.arrow{text-align:center;font-size:30px;color:#5eead4}
-    .useCard h3,.case h3{margin-top:0}.useCard p,.case p{color:var(--muted)}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px}.step{padding:18px;border-radius:18px;background:#02061799;border:1px solid var(--line);position:relative}.step b{color:#5eead4;display:block;margin-bottom:8px}.domain{display:inline-block;margin:6px;padding:9px 12px;border-radius:999px;background:#0f172a;border:1px solid var(--line);color:#cbd5e1}
-    pre{background:#020617;border:1px solid var(--line);border-radius:16px;padding:18px;overflow:auto;position:relative}code{color:#d1fae5}.copy{position:absolute;right:10px;top:10px;border:1px solid var(--line);background:#0f172a;color:#cbd5e1;border-radius:10px;padding:6px 9px;cursor:pointer}.copy:hover{color:#fff;border-color:#38bdf8}
-    table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:18px}th,td{padding:16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:#99f6e4;background:#0f172a}td{color:#cbd5e1}.evidence{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.big{font-size:34px;font-weight:800;color:#f8fafc}
-    details{border:1px solid var(--line);background:#0f172ad9;border-radius:16px;padding:18px;margin:12px 0}summary{cursor:pointer;font-weight:700}.footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted)}
-    .fade{animation:fadeUp .7s ease both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.float{animation:float 5s ease-in-out infinite}@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes spin{to{transform:rotate(360deg)}}
-    @media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.grid4,.grid3,.steps,.evidence{grid-template-columns:1fr 1fr}h1{font-size:50px}.links{display:none}}@media(max-width:560px){.grid4,.grid3,.steps,.evidence,.stats{grid-template-columns:1fr}h1{font-size:42px}.hero{padding-top:48px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-  </style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EvoWrite — Subfield-Aware Academic Writing for Evolutionary Computation">
+  <meta property="og:description" content="Grounded in 1,517 pre-LLM IEEE TEVC papers (1997–2023). 16 subfield packs, zero metaphors, and strict EC claim calibration.">
+  <meta property="og:image" content="assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/social-preview.png">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){
+      var p = new URLSearchParams(location.search).get('theme');
+      var t = (p === 'dark' || p === 'light') ? p : localStorage.getItem('evowrite-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
-  <nav class="nav"><div class="wrap"><a class="brand" href="#top"><img src="assets/logo.svg" alt="EvoWrite logo">EvoWrite</a><div class="links"><a href="#cases">Cases</a><a href="#install">Install</a><a href="#evidence">Evidence</a><a href="#faq">FAQ</a><a href="https://github.com/Wenhua-Li/evo-writing-skill">GitHub</a></div></div></nav>
+  <!-- Sticky Editorial Navigation -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="EvoWrite home">
+        <img src="assets/logo.svg" alt="EvoWrite emblem" width="34" height="34">
+        <span>EvoWrite</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
 
-  <main id="top" class="wrap">
-    <section class="hero">
-      <div>
-        <span class="pill fade">EvoWrite v1.0.0 · Agent Skill for Evolutionary Computation</span>
-        <h1 class="fade d1">EvoWrite</h1>
-        <p class="lead fade d2">Subfield-aware, plain academic writing for EC papers, with the evidence kept intact.</p>
-        <p class="muted fade d2">Grounded in 1,517 pre-LLM IEEE TEVC papers (1997–2023). EvoWrite matches your manuscript to its exact EC subfield first, removes engineering jargon, AI metaphors, and defensive prose through full semantic rebuilding, and preserves every fact, number, citation, and evidence boundary.</p>
-        <div class="cta fade d3"><a class="btn primary" href="#install">Install EvoWrite</a><a class="btn secondary" href="#cases">See cases</a><a class="btn secondary" href="https://github.com/Wenhua-Li/evo-writing-skill">GitHub</a></div>
-        <div class="stats fade d3"><div class="stat"><b>1,517</b><span>pre-LLM TEVC papers</span></div><div class="stat"><b>16 + 1</b><span>subfield packs + fallback</span></div><div class="stat"><b>0</b><span>invented evidence</span></div></div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#cases">Specimen Diff</a>
+        <a href="#subfields">16 Subfields</a>
+        <a href="#workflow">Pipeline</a>
+        <a href="#evidence">Evidence</a>
+        <a href="cases.html">All Cases</a>
+        <a href="install.html">Install</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle Light / Dark theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a class="nav-gh" href="https://github.com/Wenhua-Li/evo-writing-skill" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
-      <div class="heroCard fade d2 float"><img src="assets/social-preview.svg" alt="EvoWrite social preview"><span class="chip">16 Subfield Packs</span><span class="chip">Zero Metaphors &amp; Jargon</span><span class="chip">EC Claim Calibration</span><span class="chip">Zero Dependencies</span></div>
-    </section>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#cases">Specimen Diff</a>
+      <a href="#subfields">16 Subfield Packs</a>
+      <a href="#workflow">Modes &amp; Pipeline</a>
+      <a href="#evidence">TEVC Evidence</a>
+      <a href="cases.html">All Writing Cases</a>
+      <a href="install.html">Installation Guide</a>
+      <a href="https://github.com/Wenhua-Li/evo-writing-skill">GitHub Repository</a>
+    </div>
+  </header>
 
-    <section id="cases">
-      <h2 class="sectionTitle">See what changes</h2>
-      <p class="sectionLead">From the public verification cases: fewer AI tells, no defensive disclaimers, no invented evidence.</p>
-      <div class="tabs"><button class="tab active" data-case="metaphor">Metaphors &amp; jargon</button><button class="tab" data-case="intro">Introduction</button><button class="tab" data-case="audit">Overclaim</button><button class="tab" data-case="cost">Cost claim</button></div>
-      <div class="grid2">
-        <div class="card"><h3>Before</h3><p id="beforeText" class="quote bad">In the realm of multimodal multiobjective optimization, our optimization engine acts as a valve that throttles mutation pressure, using an archive certificate as a yardstick to govern admission along the search trajectory rather than relying on a declared protocol.</p></div>
-        <div class="card"><h3>After</h3><p id="afterText" class="quote good">In multimodal multiobjective optimization, the proposed algorithm adjusts the mutation rate during the search and uses an archive acceptance criterion to decide which candidate solutions enter the archive.</p></div>
+  <main id="top">
+    <!-- Hero Band -->
+    <section class="hero-backdrop">
+      <div class="wrap">
+        <div class="hero">
+          <!-- Left Editorial Masthead -->
+          <div>
+            <span class="kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              AGENT SKILL v1.0.0 &nbsp;·&nbsp; IEEE TEVC 1997–2023 CORPUS
+            </span>
+
+            <h1 class="hero-title">
+              Plain academic prose for <em>Evolutionary Computation</em>.
+            </h1>
+
+            <p class="hero-lead">
+              EvoWrite matches your manuscript to its exact EC subfield first, removes AI metaphors, software jargon, and defensive disclaimers through full semantic rebuilding, and preserves every number, equation, citation, and evidence boundary.
+            </p>
+
+            <div class="quick-cmd" aria-label="Quick install command">
+              <code><span class="prompt-sym">$</span>npx skills add Wenhua-Li/evo-writing-skill</code>
+              <button class="copy-btn" type="button" data-copy="npx skills add Wenhua-Li/evo-writing-skill">Copy</button>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#install">Install EvoWrite</a>
+              <a class="btn btn-secondary" href="#cases">Inspect Writing Diffs</a>
+              <a class="btn btn-secondary" href="#subfields">Explore 16 Subfields</a>
+            </div>
+
+            <div class="ledger" aria-label="Key corpus and rule metrics">
+              <div class="ledger-item">
+                <span class="ledger-val">1,517</span>
+                <span class="ledger-lbl">Pre-LLM TEVC Papers</span>
+              </div>
+              <div class="ledger-item">
+                <span class="ledger-val accent">16 + 1</span>
+                <span class="ledger-lbl">Subfield Packs + Core</span>
+              </div>
+              <div class="ledger-item">
+                <span class="ledger-val">10.7M</span>
+                <span class="ledger-lbl">Audited Prose Tokens</span>
+              </div>
+              <div class="ledger-item">
+                <span class="ledger-val gold">0</span>
+                <span class="ledger-lbl">Invented Claims</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Manuscript Proof Plate -->
+          <div class="proof-plate" aria-label="Interactive manuscript calibration preview">
+            <div class="plate-head">
+              <div class="plate-route">
+                <span class="plate-dots" aria-hidden="true"><span class="d-red"></span><span class="d-gold"></span><span class="d-teal"></span></span>
+                <span id="heroRouteFile">subfields/multimodal-multiobjective.md</span>
+              </div>
+              <span class="plate-badge" id="heroGateBadge">✓ GATE PASS</span>
+            </div>
+
+            <div class="plate-presets">
+              <div class="preset-group" role="tablist" aria-label="Hero specimen presets">
+                <button class="preset-btn active" type="button" data-hero="mmop">MMOP</button>
+                <button class="preset-btn" type="button" data-hero="saea">SAEA</button>
+                <button class="preset-btn" type="button" data-hero="lsmop">LSMOP</button>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--ink-muted)" id="heroRuleSummary">6 metaphor hits cleared</span>
+            </div>
+
+            <div class="plate-body">
+              <div class="galley-block before">
+                <div class="galley-label">
+                  <span>Before · Flagged Draft</span>
+                  <span id="heroBeforeTag">Metaphors + Jargon</span>
+                </div>
+                <p class="galley-text" id="heroBeforeText">
+                  In the realm of multimodal multiobjective optimization, our optimization <span class="redline" data-rule="SaaS">engine</span> acts as a <span class="redline" data-rule="plumbing">valve</span> that <span class="redline" data-rule="plumbing">throttles</span> mutation pressure, using an <span class="redline" data-rule="law">archive certificate</span> as a <span class="redline" data-rule="ruler">yardstick</span> to govern admission along the search trajectory.
+                </p>
+              </div>
+
+              <div class="galley-divider">
+                <span class="gate-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                  Semantic Rebuild · Subfield Grounded
+                </span>
+              </div>
+
+              <div class="galley-block after">
+                <div class="galley-label">
+                  <span>After · Plain IEEE TEVC Prose</span>
+                  <span id="heroAfterTag">Zero Violations</span>
+                </div>
+                <p class="galley-text" id="heroAfterText">
+                  In multimodal multiobjective optimization, the <span class="calibrated">proposed algorithm adjusts the mutation rate</span> during the search and uses an <span class="calibrated">archive acceptance criterion</span> to decide which candidate solutions enter the archive.
+                </p>
+              </div>
+            </div>
+
+            <div class="plate-foot">
+              <div class="check-list" id="heroChecks">
+                <span>✓ PS / PF exact</span>
+                <span>✓ 0 metaphors</span>
+                <span>✓ Facts intact</span>
+              </div>
+              <span>Zero external dependencies</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <p style="margin-top:18px"><a href="cases.html">More writing cases →</a></p>
     </section>
 
-    <section>
-      <h2 class="sectionTitle">Four ways to use it</h2>
-      <div class="grid4" style="margin-top:24px">
-        <div class="card useCard"><h3>Rewrite</h3><p>Remove AI tells, boilerplate, repetitive transitions, and defensive framing from an existing EC draft.</p></div>
-        <div class="card useCard"><h3>Draft</h3><p>Turn research notes into prose without inventing baselines, citations, statistics, or outcomes.</p></div>
-        <div class="card useCard"><h3>Voice match</h3><p>Match sentence rhythm, terminology, punctuation, and directness from your own writing sample.</p></div>
-        <div class="card useCard"><h3>Audit</h3><p>Check claimed robustness to perturbations, plus significance, scalability, efficiency, optimality, and cost claims, only when requested.</p></div>
+    <!-- Section 1: Interactive Specimen Diff Workbench -->
+    <section id="cases" class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Live Copy-Edit Specimens</div>
+            <h2 class="section-title">See what changes, line by line.</h2>
+            <p class="section-lead">From the public verification cases: EvoWrite removes entire metaphor families, turns defensive apologies into positive scope, and aligns every performance claim with EC evidence.</p>
+          </div>
+          <a class="btn btn-secondary" href="cases.html">View all 6 verified cases →</a>
+        </div>
+
+        <div class="workbench-controls">
+          <div class="tab-bar" role="tablist" aria-label="Writing specimen cases">
+            <button class="tab-btn active" type="button" data-case="metaphor">Metaphors &amp; Jargon</button>
+            <button class="tab-btn" type="button" data-case="intro">AI Introduction</button>
+            <button class="tab-btn" type="button" data-case="audit">Overclaim Audit</button>
+            <button class="tab-btn" type="button" data-case="cost">Surrogate Cost</button>
+            <button class="tab-btn" type="button" data-case="scope">Defensive Scope</button>
+          </div>
+
+          <label class="toggle-wrap">
+            <input type="checkbox" id="redlineToggle" checked>
+            <span class="toggle-switch" aria-hidden="true"></span>
+            <span>Show diagnostic redlines</span>
+          </label>
+        </div>
+
+        <div class="diff-grid" id="diffBench">
+          <article class="specimen-card before-card">
+            <div>
+              <div class="specimen-meta">
+                <span class="status-pill bad">Before · Draft Input</span>
+                <span class="mono" style="font-size:12px;color:var(--ink-muted)" id="caseSubfieldBefore">MMOP</span>
+              </div>
+              <p class="specimen-quote" id="beforeText"></p>
+            </div>
+          </article>
+
+          <article class="specimen-card after-card">
+            <div>
+              <div class="specimen-meta">
+                <span class="status-pill good" id="afterLabel">After · EvoWrite Output</span>
+                <span class="mono" style="font-size:12px;color:var(--accent-ink)" id="casePackLoaded">multimodal-multiobjective.md</span>
+              </div>
+              <p class="specimen-quote" id="afterText"></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="diagnostic-bar">
+          <p class="diagnostic-text" id="caseDiagnosis"></p>
+          <div class="tag-row" id="caseTags"></div>
+        </div>
       </div>
     </section>
 
-    <section>
-      <h2 class="sectionTitle">Built for EC evidence</h2>
-      <p class="sectionLead">A generic humanizer can make prose smoother. EvoWrite also checks whether each claim has the EC evidence it needs.</p>
-      <div class="steps"><div class="step"><b>Match</b><span>route to 1–2 of 16 subfield packs or General EC</span></div><div class="step"><b>Rebuild</b><span>replace metaphors, jargon, and AI syntax from meaning</span></div><div class="step"><b>Scope</b><span>turn defensive disclaimers into positive scope</span></div><div class="step"><b>Calibrate</b><span>FEs, wall-clock time, surrogate cost, convergence, feasibility</span></div><div class="step"><b>Deliver</b><span>plain, publication-ready English text by default</span></div></div>
-      <p style="margin-top:24px"><span class="domain">multimodal multiobjective</span><span class="domain">constrained multiobjective</span><span class="domain">many-objective</span><span class="domain">multiobjective core</span><span class="domain">expensive / surrogate-assisted</span><span class="domain">large-scale &amp; sparse</span><span class="domain">dynamic optimization</span><span class="domain">constrained single-objective</span><span class="domain">multimodal &amp; niching</span><span class="domain">multitasking &amp; transfer</span><span class="domain">bilevel &amp; robust</span><span class="domain">combinatorial &amp; scheduling</span><span class="domain">GP &amp; hyper-heuristics</span><span class="domain">evolutionary ML &amp; NAS</span><span class="domain">EC theory &amp; runtime</span><span class="domain">DE / PSO / ES / EDA</span></p>
-    </section>
+    <!-- Section 2: Interactive 16 + 1 Subfield Explorer -->
+    <section id="subfields" class="section tinted">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Two-Level Subfield-First Routing</div>
+            <h2 class="section-title">16 TEVC subfield packs + General EC fallback.</h2>
+            <p class="section-lead">Before touching a single sentence, EvoWrite identifies your paper's exact EC subfield and loads only the matching terminology, indicators, and claim-boundary checks.</p>
+          </div>
+        </div>
 
-    <section id="install">
-      <h2 class="sectionTitle">Install in under a minute</h2>
-      <div class="grid2">
-        <div class="card"><h3>Skills CLI</h3><pre><button class="copy" data-copy="npx skills add Wenhua-Li/evo-writing-skill">Copy</button><code>npx skills add Wenhua-Li/evo-writing-skill</code></pre></div>
-        <div class="card"><h3>Bash</h3><pre><button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/Wenhua-Li/evo-writing-skill/main/install.sh | bash">Copy</button><code>curl -fsSL https://raw.githubusercontent.com/Wenhua-Li/evo-writing-skill/main/install.sh | bash</code></pre></div>
+        <div class="tab-bar" id="sfCategoryBar" style="margin-bottom:22px" role="tablist" aria-label="Filter EC subfields">
+          <button class="tab-btn active" type="button" data-sfcat="all">All Packs (17)</button>
+          <button class="tab-btn" type="button" data-sfcat="mo">Multi &amp; Many-Objective (4)</button>
+          <button class="tab-btn" type="button" data-sfcat="scale">Expensive, Large &amp; Dynamic (4)</button>
+          <button class="tab-btn" type="button" data-sfcat="const">Constrained, Multimodal &amp; Transfer (4)</button>
+          <button class="tab-btn" type="button" data-sfcat="other">GP, EML, Theory &amp; Core (5)</button>
+        </div>
+
+        <div class="subfield-layout">
+          <div class="subfield-grid" id="subfieldGrid"></div>
+
+          <aside class="sf-inspector" aria-live="polite">
+            <div class="inspector-kicker" id="insCode">MMOP · SUBFIELD PACK 01</div>
+            <h3 class="inspector-title" id="insTitle">Multimodal Multiobjective Optimization</h3>
+            <div class="inspector-path" id="insPath">references/subfields/multimodal-multiobjective.md</div>
+
+            <div class="inspector-section-label">Canonical Terminology &amp; Indicators</div>
+            <div class="tag-row" id="insTerms"></div>
+
+            <div class="inspector-section-label">Calibration Focus</div>
+            <p class="inspector-desc" id="insFocus"></p>
+          </aside>
+        </div>
       </div>
-      <p><a href="install.html">Installation options and verification →</a></p>
     </section>
 
-    <section>
-      <h2 class="sectionTitle">Why not just use a generic humanizer?</h2>
-      <div class="card"><table><tr><th>Generic humanizer</th><th>EvoWrite v1.0.0</th></tr><tr><td>Swaps isolated AI words</td><td>Eliminates entire metaphor and software-jargon families by rebuilding sentences from meaning</td></tr><tr><td>One generic style for all papers</td><td>Routes to 16 fine-grained EC subfield packs plus a General EC fallback</td></tr><tr><td>No EC cost model</td><td>Distinguishes exact FEs, surrogate training cost, wall-clock time, generations, and asymptotic complexity</td></tr><tr><td>Leaves unsupported superlatives intact</td><td>Calibrates significance, scalability, robustness, and optimality claims to the supplied evidence</td></tr></table></div>
+    <!-- Section 3: Operating Modes & 6-Step Silent Pipeline -->
+    <section id="workflow" class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Modes &amp; Architecture</div>
+            <h2 class="section-title">Four ways to work, one silent gate.</h2>
+            <p class="section-lead">Default output is clean publication-ready English prose only—no unsolicited checklists, word counts, or assistant commentary.</p>
+          </div>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card">
+            <div class="mode-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <h3>Rewrite / Humanize</h3>
+            <p>Rebuild English or Chinese-translated drafts from meaning to eliminate AI phrasing, metaphor families, software jargon, and defensive disclaimers.</p>
+            <div class="mode-contract">Default · Revised English prose only</div>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            </div>
+            <h3>Draft from Notes</h3>
+            <p>Write strictly what your notes support. On sparse inputs (problem + method name + goal), automatically switches to safe sparse-draft mode without inventing mechanisms.</p>
+            <div class="mode-contract">Sparse mode · ≤ 80 words + ≤ 3 questions</div>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l3-8 4 16 3-8h5"/></svg>
+            </div>
+            <h3>Voice Match</h3>
+            <p>Learn sentence length rhythm, person (<span class="inline-code">we</span> vs. passive), and directness from your own published writing—without copying banned terms or sample facts.</p>
+            <div class="mode-contract">Style transfer · Language gate enforced</div>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>Submission Audit</h3>
+            <p>Inspect statistical significance, scalability, robustness, efficiency, optimality, and cost-unit alignment before submission, with safe revised text included.</p>
+            <div class="mode-contract">On request · 4-part diagnostic report</div>
+          </article>
+        </div>
+
+        <div class="pipeline-box">
+          <div class="pipeline-head">
+            <h3>Mandatory 6-Step Silent Pipeline</h3>
+            <span class="mono" style="font-size:12px;color:var(--ink-muted)">Priority: Facts &amp; Evidence &gt; Technical Accuracy &gt; Language Gate &gt; Voice</span>
+          </div>
+
+          <div class="pipeline-grid">
+            <div class="step-card">
+              <div class="step-num">01 / INVENTORY</div>
+              <h4>Extract Semantics</h4>
+              <p>Record every number, citation, symbol, baseline, cost unit, test, and scope limit before drafting.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">02 / STRUCTURE</div>
+              <h4>Assign Job</h4>
+              <p>Give each paragraph one clear rhetorical role and vary cadence across adjacent paragraphs.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">03 / REBUILD</div>
+              <h4>Draft from Meaning</h4>
+              <p>Discard metaphor-heavy skeletons and re-express algorithmic logic with concrete EC verbs.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">04 / ROUTE</div>
+              <h4>Ground Subfield</h4>
+              <p>Apply exact terms from 1–2 matched TEVC subfield packs or the General EC fallback.</p>
+            </div>
+            <div class="step-card gate">
+              <div class="step-num">05 / HARD GATE</div>
+              <h4>Metaphor &amp; Syntax</h4>
+              <p>Scan all figurative families, stock contrasts (<span class="inline-code">rather than</span>), and trailing fluff.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">06 / VERIFY</div>
+              <h4>Calibrate Claims</h4>
+              <p>Trace every claim back to Step 01 so simplification never silently inflates strength.</p>
+            </div>
+          </div>
+
+          <div class="gate-loop-note">
+            <strong>↺ Rebuild Loop</strong>
+            <span>If Step 05 detects any remaining metaphor family, software jargon, or stock AI contrast template, EvoWrite loops back to Step 03 and reconstructs the sentence from meaning until the full pass is clean.</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="evidence">
-      <h2 class="sectionTitle">Evidence, not vibes</h2>
-      <div class="evidence"><div class="card"><div class="big">1997–2023</div><p class="muted">TEVC evidence window</p></div><div class="card"><div class="big">1,358</div><p class="muted">quality-controlled papers used for language analysis</p></div><div class="card"><div class="big">No raw corpus</div><p class="muted">public package contains aggregate evidence and original guidance</p></div></div>
-      <p class="muted" style="margin-top:18px">EvoWrite is independent of IEEE and TEVC editorial policy. It does not guarantee publication or AI-detector outcomes.</p>
+    <!-- Section 4: Comparison Matrix -->
+    <section class="section tinted">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Why Specialized for EC</div>
+            <h2 class="section-title">Why not just use a generic humanizer?</h2>
+            <p class="section-lead">Generic editors smooth surface phrasing. Evolutionary Computation reviewers also check spatial terminology, six distinct cost measures, and claim-evidence calibration.</p>
+          </div>
+          <a class="btn btn-secondary" href="https://github.com/Wenhua-Li/evo-writing-skill/blob/main/docs/comparison.md" target="_blank" rel="noopener">Full comparison notes →</a>
+        </div>
+
+        <div class="comparison-card">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Generic Humanizer</th>
+                <th class="col-evo">EvoWrite v1.0.0</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-dim">Metaphors &amp; Jargon</td>
+                <td class="col-gen">Swaps isolated clichés (<span class="inline-code">pipeline</span> → <span class="inline-code">valve</span>, <span class="inline-code">metric</span> → <span class="inline-code">yardstick</span>).</td>
+                <td class="col-evo">Eliminates entire figurative families (law/certificates, rulers, plumbing, SaaS, craft) by rebuilding sentences from meaning.</td>
+              </tr>
+              <tr>
+                <td class="col-dim">Domain Grounding</td>
+                <td class="col-gen">Applies one generic voice across all topics; easily blurs <span class="inline-code">PS</span>/<span class="inline-code">PF</span> or <span class="inline-code">CPF</span>/<span class="inline-code">UPF</span>.</td>
+                <td class="col-evo">Routes to 16 fine-grained TEVC subfield packs (or General EC fallback) before rewriting.</td>
+              </tr>
+              <tr>
+                <td class="col-dim">EC Cost Accounting</td>
+                <td class="col-gen">Leaves claims like “efficient because it converges in 20 generations” untouched.</td>
+                <td class="col-evo">Separates exact FEs, generations, wall-clock runtime, surrogate training overhead, memory, and asymptotic complexity.</td>
+              </tr>
+              <tr>
+                <td class="col-dim">Claim Calibration</td>
+                <td class="col-gen">Preserves unsupported <span class="inline-code">robust</span>, <span class="inline-code">scalable</span>, <span class="inline-code">optimal</span>, and <span class="inline-code">significant</span> wording.</td>
+                <td class="col-evo">Requires named statistical tests, perturbation models, dimension ranges, or proofs—and narrows unsupported claims cleanly.</td>
+              </tr>
+              <tr>
+                <td class="col-dim">Scope Framing</td>
+                <td class="col-gen">Keeps repetitive apologies (“We do not claim universal superiority...”).</td>
+                <td class="col-evo">Converts defensive disclaimers into one direct, positive statement of experimental or theoretical scope.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cost-strip">
+          <span class="cost-strip-title">Six Explicitly Separated Cost Measures</span>
+          <div class="cost-pills">
+            <span class="tag accent">Exact FEs</span>
+            <span class="tag accent">Generations</span>
+            <span class="tag accent">Wall-Clock Runtime</span>
+            <span class="tag accent">Surrogate Overhead</span>
+            <span class="tag accent">Memory Footprint</span>
+            <span class="tag accent">Asymptotic Complexity</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="faq">
-      <h2 class="sectionTitle">FAQ</h2>
-      <details><summary>Does EvoWrite try to bypass AI detectors?</summary><p class="muted">No. The goal is natural prose for human reviewers, not detector evasion.</p></details>
-      <details><summary>Does the public repository include TEVC papers?</summary><p class="muted">No. It contains only original writing rules, subfield references, installers, and documentation derived from aggregate corpus analysis—never copyrighted source papers.</p></details>
-      <details><summary>Will it invent missing experiments or citations?</summary><p class="muted">No. Unsupported claims are removed, narrowed, or listed as missing information outside the paper text.</p></details>
+    <!-- Section 5: Pre-LLM Corpus Evidence -->
+    <section id="evidence" class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Empirical Grounding</div>
+            <h2 class="section-title">Evidence, not vibes.</h2>
+            <p class="section-lead">Every terminology table, verb pattern, and metaphor base-rate audit comes from pre-LLM IEEE Transactions on Evolutionary Computation papers published through 2023.</p>
+          </div>
+        </div>
+
+        <div class="evidence-grid">
+          <!-- Custom Inline SVG Corpus Timeline Plate -->
+          <div class="corpus-plate">
+            <div>
+              <h3>Pre-LLM IEEE TEVC Evidence Window</h3>
+              <p style="margin:0;color:var(--ink-secondary);font-size:14.5px">Strictly truncated before post-2023 LLM stylistic drift; 2024+ papers and early-access manuscripts excluded.</p>
+            </div>
+
+            <svg class="corpus-svg" viewBox="0 0 640 206" role="img" aria-label="TEVC corpus timeline from 1997 to 2023 included and 2024 onward excluded">
+              <defs>
+                <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#0D6E6E" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.95"/>
+                </linearGradient>
+                <pattern id="exclHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#B83B27" stroke-opacity="0.35" stroke-width="2"/>
+                </pattern>
+              </defs>
+
+              <!-- Baseline Axis -->
+              <line x1="24" y1="156" x2="616" y2="156" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+
+              <!-- Included Region Highlight -->
+              <rect x="24" y="26" width="466" height="130" rx="8" fill="var(--accent)" fill-opacity="0.08"/>
+              <text x="38" y="48" fill="var(--accent)" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="700" letter-spacing="0.6">INCLUDED · 1997–2023 PRE-LLM CORPUS (1,517 PAPERS)</text>
+
+              <!-- Stylized Volume Bars (1997 to 2023 historical growth curve) -->
+              <g fill="url(#barGrad)">
+                <rect x="36" y="138" width="12" height="18" rx="2"/>
+                <rect x="53" y="135" width="12" height="21" rx="2"/>
+                <rect x="70" y="133" width="12" height="23" rx="2"/>
+                <rect x="87" y="130" width="12" height="26" rx="2"/>
+                <rect x="104" y="128" width="12" height="28" rx="2"/>
+                <rect x="121" y="126" width="12" height="30" rx="2"/>
+                <rect x="138" y="123" width="12" height="33" rx="2"/>
+                <rect x="155" y="121" width="12" height="35" rx="2"/>
+                <rect x="172" y="117" width="12" height="39" rx="2"/>
+                <rect x="189" y="115" width="12" height="41" rx="2"/>
+                <rect x="206" y="112" width="12" height="44" rx="2"/>
+                <rect x="223" y="109" width="12" height="47" rx="2"/>
+                <rect x="240" y="107" width="12" height="49" rx="2"/>
+                <rect x="257" y="105" width="12" height="51" rx="2"/>
+                <rect x="274" y="101" width="12" height="55" rx="2"/>
+                <rect x="291" y="99" width="12" height="57" rx="2"/>
+                <rect x="308" y="96" width="12" height="60" rx="2"/>
+                <rect x="325" y="94" width="12" height="62" rx="2"/>
+                <rect x="342" y="91" width="12" height="65" rx="2"/>
+                <rect x="359" y="88" width="12" height="68" rx="2"/>
+                <rect x="376" y="85" width="12" height="71" rx="2"/>
+                <rect x="393" y="81" width="12" height="75" rx="2"/>
+                <rect x="410" y="77" width="12" height="79" rx="2"/>
+                <rect x="427" y="72" width="12" height="84" rx="2"/>
+                <rect x="444" y="68" width="12" height="88" rx="2"/>
+                <rect x="461" y="64" width="12" height="92" rx="2"/>
+              </g>
+
+              <!-- Hard Cutoff Vertical Line -->
+              <line x1="496" y1="18" x2="496" y2="174" stroke="var(--redline)" stroke-width="2" stroke-dasharray="5 4"/>
+
+              <!-- Excluded Region -->
+              <rect x="502" y="26" width="114" height="130" rx="8" fill="url(#exclHatch)" stroke="var(--redline)" stroke-opacity="0.4" stroke-width="1"/>
+              <text x="559" y="86" text-anchor="middle" fill="var(--redline)" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="700">EXCLUDED</text>
+              <text x="559" y="104" text-anchor="middle" fill="var(--redline)" font-family="'JetBrains Mono',monospace" font-size="10">2024+ &amp; Early</text>
+              <text x="559" y="119" text-anchor="middle" fill="var(--redline)" font-family="'JetBrains Mono',monospace" font-size="10">Access</text>
+
+              <!-- Year Ticks -->
+              <g fill="currentColor" fill-opacity="0.62" font-family="'JetBrains Mono',monospace" font-size="11">
+                <text x="36" y="180">1997</text>
+                <text x="166" y="180">2005</text>
+                <text x="302" y="180">2013</text>
+                <text x="446" y="180">2023</text>
+                <text x="528" y="180" fill="var(--redline)" fill-opacity="0.95">2024+</text>
+              </g>
+            </svg>
+
+            <div class="colophon-note" style="margin-top:6px">
+              <strong>Independent &amp; Copyright-Clean:</strong> Public releases contain only original writing guidance and aggregate domain rules—never raw or copyrighted TEVC papers. EvoWrite is independent of IEEE and TEVC editorial policy.
+            </div>
+          </div>
+
+          <div class="evidence-stack">
+            <div class="evidence-stat">
+              <div class="evidence-num">1,517</div>
+              <div>
+                <h4>Published Pre-LLM Papers</h4>
+                <p>Complete 1997–2023 IEEE TEVC corpus baseline curated before generative-AI writing drift.</p>
+              </div>
+            </div>
+
+            <div class="evidence-stat">
+              <div class="evidence-num ink">1,358</div>
+              <div>
+                <h4>Quality-Controlled Full Texts</h4>
+                <p>~10.7 million tokens analyzed for subfield terminology, section-level verbs, and metaphor base-rate checks.</p>
+              </div>
+            </div>
+
+            <div class="evidence-stat">
+              <div class="evidence-num gold">0 KB</div>
+              <div>
+                <h4>Copyrighted Text Shipped</h4>
+                <p>Zero source papers, zero internal dev logs, zero external script dependencies. Pure English skill guidance.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Install in Under a Minute -->
+    <section id="install" class="section tinted">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Quick Setup</div>
+            <h2 class="section-title">Install in under a minute.</h2>
+            <p class="section-lead">Works out of the box with Claude Code, Codex, Kimi Code, and any Agent Skills–compatible workflow. Installed folder name: <code class="inline-code">evo-write</code>.</p>
+          </div>
+          <a class="btn btn-secondary" href="install.html">Full install &amp; doctor guide →</a>
+        </div>
+
+        <div class="install-grid">
+          <div class="terminal-card">
+            <div class="terminal-tabs" role="tablist" aria-label="Installation methods">
+              <button class="term-tab active" type="button" data-inst="skills">Skills CLI</button>
+              <button class="term-tab" type="button" data-inst="bash">Bash (macOS/Linux)</button>
+              <button class="term-tab" type="button" data-inst="ps">Windows PowerShell</button>
+              <button class="term-tab" type="button" data-inst="doctor">Verify (--doctor)</button>
+            </div>
+            <div class="terminal-body">
+              <div class="code-block">
+                <code id="installCmd">npx skills add Wenhua-Li/evo-writing-skill</code>
+                <button class="copy-btn" type="button" id="installCopyBtn" data-copy="npx skills add Wenhua-Li/evo-writing-skill">Copy</button>
+              </div>
+              <p class="terminal-note" id="installNote">
+                Recommended universal installer via <code>agentskills.io</code>. Supports Claude Code (<code>~/.claude/skills/evo-write</code>) and Codex / Kimi Code (<code>~/.agents/skills/evo-write</code>).
+              </p>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div>
+              <h3>Your first prompt</h3>
+              <p style="margin:0 0 14px;font-size:14.5px;color:var(--ink-secondary)">Invoke <code class="inline-code">evo-write</code> directly in your agent session with any draft paragraph or section:</p>
+              <p class="prompt-sample" id="firstPromptText">Use evo-write. Rewrite this section to remove AI phrasing, metaphors, and engineering jargon. Preserve every number, citation, and scope condition. Return only the revised English.</p>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <button class="copy-btn-light" type="button" data-copy="Use evo-write. Rewrite this section to remove AI phrasing, metaphors, and engineering jargon. Preserve every number, citation, and scope condition. Return only the revised English.">Copy prompt</button>
+              <a href="https://github.com/Wenhua-Li/evo-writing-skill/blob/main/docs/prompts.md" target="_blank" rel="noopener" style="font-size:14px;font-weight:600">More prompt recipes →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: FAQ & Citation -->
+    <section id="faq" class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Questions &amp; Citation</div>
+            <h2 class="section-title">Boundaries &amp; scholarly citation.</h2>
+          </div>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Does EvoWrite try to bypass AI detectors?</summary>
+              <p>No. Its goal is natural, precise academic prose for human EC reviewers, not mechanical evasion of AI detectors. EvoWrite does not guarantee publication or AI-detector scores.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does the public repository include TEVC papers?</summary>
+              <p>No. The repository contains only original writing rules, 16 subfield references, installers, and documentation derived from aggregate corpus analysis—never copyrighted source papers.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Will it invent missing experiments, baselines, or citations?</summary>
+              <p>Never. Unsupported claims are removed, narrowed to what the input supports, or listed as at most three concise missing-information items outside the paper text in sparse-draft mode.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does subfield routing work for interdisciplinary papers?</summary>
+              <p>EvoWrite matches 1–2 packs from the 16 fine-grained TEVC subfield references whenever specific domain indicators appear, and falls back cleanly to <code class="inline-code">references/core/general-ec.md</code> for broad or cross-disciplinary EC papers.</p>
+            </details>
+          </div>
+
+          <aside class="cite-card">
+            <div class="cite-card-head">
+              <h3>Cite EvoWrite</h3>
+              <button class="copy-btn-light" type="button" id="citeCopyBtn" data-copy="@software{li_evowrite_2026,&#10;  author  = {Li, Wenhua},&#10;  title   = {EvoWrite: Subfield-Aware Academic Writing for Evolutionary Computation},&#10;  year    = {2026},&#10;  version = {1.0.0},&#10;  url     = {https://github.com/Wenhua-Li/evo-writing-skill},&#10;  license = {MIT and CC-BY-4.0}&#10;}">Copy BibTeX</button>
+            </div>
+            <pre><code>@software{li_evowrite_2026,
+  author  = {Li, Wenhua},
+  title   = {EvoWrite: Subfield-Aware Academic Writing for Evolutionary Computation},
+  year    = {2026},
+  version = {1.0.0},
+  url     = {https://github.com/Wenhua-Li/evo-writing-skill},
+  license = {MIT and CC-BY-4.0}
+}</code></pre>
+            <p style="margin:14px 0 0;font-size:13px;color:var(--ink-muted)">
+              Inspired structurally by <a href="https://github.com/blader/humanizer" target="_blank" rel="noopener">blader/humanizer</a> and <a href="https://github.com/Kiterlin/anti-defensive-writing" target="_blank" rel="noopener">Kiterlin/anti-defensive-writing</a>; all rules, subfield packs, and examples written specifically for Evolutionary Computation.
+            </p>
+          </aside>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="footer"><div class="wrap"><a href="https://github.com/Wenhua-Li/evo-writing-skill">GitHub</a> · <a href="https://github.com/Wenhua-Li/evo-writing-skill/releases">Releases</a> · <a href="comparison.md">Comparison</a> · MIT scripts / CC BY 4.0 content</div></footer>
+  <!-- Editorial Footer -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#top">
+            <img src="assets/logo.svg" alt="EvoWrite emblem" width="32" height="32">
+            <span>EvoWrite</span>
+          </a>
+          <p class="footer-desc">Subfield-aware, plain, evidence-faithful academic writing skill for Evolutionary Computation papers.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <ul>
+            <li><a href="cases.html">Verified Writing Cases</a></li>
+            <li><a href="install.html">Installation Guide</a></li>
+            <li><a href="https://github.com/Wenhua-Li/evo-writing-skill/blob/main/docs/quickstart.md">Quick Start</a></li>
+            <li><a href="https://github.com/Wenhua-Li/evo-writing-skill/blob/main/docs/prompts.md">Prompt Recipes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Repository</h4>
+          <ul>
+            <li><a href="https://github.com/Wenhua-Li/evo-writing-skill">GitHub Home</a></li>
+            <li><a href="https://github.com/Wenhua-Li/evo-writing-skill/releases">Releases (v1.0.0)</a></li>
+            <li><a href="https://github.com/Wenhua-Li/evo-writing-skill/blob/main/docs/comparison.md">Comparison Notes</a></li>
+            <li><a href="https://github.com/Wenhua-Li/evo-writing-skill/blob/main/README.zh-CN.md">简体中文 README</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>License</h4>
+          <ul>
+            <li><a href="https://github.com/Wenhua-Li/evo-writing-skill/blob/main/LICENSE">Install Scripts · MIT</a></li>
+            <li><a href="https://github.com/Wenhua-Li/evo-writing-skill/blob/main/LICENSE-CC-BY-4.0">Guidance &amp; Packs · CC BY 4.0</a></li>
+            <li><a href="https://github.com/Wenhua-Li/evo-writing-skill/blob/main/CITATION.cff">CITATION.cff</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>EvoWrite v1.0.0 · Independent of IEEE and TEVC editorial policy.</span>
+        <span>MIT scripts · CC BY 4.0 content</span>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const cases={
-      metaphor:{before:"In the realm of multimodal multiobjective optimization, our optimization engine acts as a valve that throttles mutation pressure, using an archive certificate as a yardstick to govern admission along the search trajectory rather than relying on a declared protocol.",after:"In multimodal multiobjective optimization, the proposed algorithm adjusts the mutation rate during the search and uses an archive acceptance criterion to decide which candidate solutions enter the archive."},
-      intro:{before:"With the rapid development of evolutionary computation, large-scale multiobjective optimization has become a hot topic. It is worth noting that our proposed method may potentially significantly outperform state-of-the-art algorithms, although we do not claim that it is universally optimal for all problems.",after:"Large-scale multiobjective optimization remains challenging for evolutionary algorithms as the number of decision variables increases. On the tested problems, the proposed algorithm outperforms the state-of-the-art algorithms included in the comparison."},
-      audit:{before:"The proposed robust and scalable algorithm significantly outperforms all state-of-the-art optimizers and proves that it is optimal for expensive multiobjective optimization.",after:"On the tested expensive multiobjective problems, the proposed algorithm outperforms the compared baselines in the reported indicator, with statistically significant differences under the stated statistical test."},
-      cost:{before:"The surrogate-assisted algorithm is highly efficient because it converges in only 20 generations.",after:"The surrogate-assisted algorithm reaches the reported solution quality within the stated budget of exact function evaluations; model-training overhead is reported separately."}
-    };
-    document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const c=cases[btn.dataset.case];document.getElementById('beforeText').textContent=c.before;document.getElementById('afterText').textContent=c.after}));
-    document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{await navigator.clipboard.writeText(btn.dataset.copy);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1400)}));
+    // 1. Theme Toggle + Mobile Drawer
+    (function(){
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var icon = document.getElementById('themeIcon');
+      function updateIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        icon.innerHTML = dark
+          ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+      updateIcon();
+      btn.addEventListener('click', function(){
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('evowrite-theme', next);
+        updateIcon();
+      });
+
+      var menuBtn = document.getElementById('mobileMenuBtn');
+      var drawer = document.getElementById('mobileDrawer');
+      menuBtn.addEventListener('click', function(){
+        var open = drawer.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      drawer.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){ drawer.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); });
+      });
+    })();
+
+    // 2. Hero Interactive Proof Plate Presets
+    (function(){
+      var heroData = {
+        mmop: {
+          route: 'subfields/multimodal-multiobjective.md',
+          summary: '6 metaphor hits cleared',
+          beforeTag: 'Metaphors + Jargon',
+          afterTag: 'Zero Violations',
+          before: 'In the realm of multimodal multiobjective optimization, our optimization <span class="redline" data-rule="SaaS">engine</span> acts as a <span class="redline" data-rule="plumbing">valve</span> that <span class="redline" data-rule="plumbing">throttles</span> mutation pressure, using an <span class="redline" data-rule="law">archive certificate</span> as a <span class="redline" data-rule="ruler">yardstick</span> to govern admission along the search trajectory.',
+          after: 'In multimodal multiobjective optimization, the <span class="calibrated">proposed algorithm adjusts the mutation rate</span> during the search and uses an <span class="calibrated">archive acceptance criterion</span> to decide which candidate solutions enter the archive.',
+          checks: ['✓ PS / PF exact', '✓ 0 metaphors', '✓ Facts intact']
+        },
+        saea: {
+          route: 'subfields/expensive-surrogate.md',
+          summary: 'Cost unit calibrated',
+          beforeTag: 'FEs ≠ Generations',
+          afterTag: 'Surrogate Budget Clear',
+          before: 'The surrogate-assisted algorithm is <span class="redline" data-rule="unscoped">highly efficient</span> because it converges in <span class="redline" data-rule="wrong unit">only 20 generations</span>.',
+          after: 'The surrogate-assisted algorithm reaches the reported solution quality within the <span class="calibrated">stated budget of exact function evaluations</span>; <span class="calibrated">model-training overhead is reported separately</span>.',
+          checks: ['✓ Exact FEs separated', '✓ Training cost noted', '✓ Neutral framing']
+        },
+        lsmop: {
+          route: 'subfields/large-scale-sparse.md',
+          summary: 'Opening + hedging fixed',
+          beforeTag: 'AI Cliché + Hedging',
+          afterTag: 'Positive Scope',
+          before: '<span class="redline" data-rule="cliché">With the rapid development of EC</span>, large-scale multiobjective optimization has become a <span class="redline" data-rule="cliché">hot topic</span>. Our method <span class="redline" data-rule="hedge">may potentially significantly</span> outperform SOTA, <span class="redline" data-rule="defensive">although we do not claim universal optimality</span>.',
+          after: 'Large-scale multiobjective optimization remains challenging for evolutionary algorithms <span class="calibrated">as the number of decision variables increases</span>. <span class="calibrated">On the tested problems</span>, the proposed algorithm outperforms the compared algorithms.',
+          checks: ['✓ Cliché removed', '✓ Positive scope', '✓ No inflation']
+        }
+      };
+
+      document.querySelectorAll('[data-hero]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          document.querySelectorAll('[data-hero]').forEach(function(b){ b.classList.remove('active'); });
+          btn.classList.add('active');
+          var d = heroData[btn.dataset.hero];
+          document.getElementById('heroRouteFile').textContent = d.route;
+          document.getElementById('heroRuleSummary').textContent = d.summary;
+          document.getElementById('heroBeforeTag').textContent = d.beforeTag;
+          document.getElementById('heroAfterTag').textContent = d.afterTag;
+          document.getElementById('heroBeforeText').innerHTML = d.before;
+          document.getElementById('heroAfterText').innerHTML = d.after;
+          document.getElementById('heroChecks').innerHTML = d.checks.map(function(c){ return '<span>' + c + '</span>'; }).join('');
+        });
+      });
+    })();
+
+    // 3. Specimen Diff Workbench
+    (function(){
+      var casesData = {
+        metaphor: {
+          subfield: 'MMOP',
+          pack: 'multimodal-multiobjective.md',
+          afterLabel: 'After · EvoWrite Output',
+          before: '<span class="redline" data-rule="cliché">In the realm of</span> multimodal multiobjective optimization, our optimization <span class="redline" data-rule="SaaS">engine</span> acts as a <span class="redline" data-rule="plumbing">valve</span> that <span class="redline" data-rule="plumbing">throttles</span> mutation pressure, using an <span class="redline" data-rule="law">archive certificate</span> as a <span class="redline" data-rule="ruler">yardstick</span> to <span class="redline" data-rule="law">govern admission</span> along the search trajectory <span class="redline" data-rule="contrast">rather than</span> relying on a <span class="redline" data-rule="law">declared protocol</span>.',
+          after: 'In multimodal multiobjective optimization, the <span class="calibrated">proposed algorithm adjusts the mutation rate</span> during the search and uses an <span class="calibrated">archive acceptance criterion</span> to decide which candidate solutions enter the archive.',
+          diagnosis: '<strong>Semantic rebuild triggered:</strong> Cleared software, plumbing, legal/governance, and ruler metaphor families plus stock contrast syntax while keeping exact MMOP archive concepts.',
+          tags: ['metaphor-family ban', 'MMOP pack', 'semantic rebuild']
+        },
+        intro: {
+          subfield: 'LSMOP',
+          pack: 'large-scale-sparse.md',
+          afterLabel: 'After · EvoWrite Output',
+          before: '<span class="redline" data-rule="grand opening">With the rapid development of evolutionary computation</span>, large-scale multiobjective optimization has become a <span class="redline" data-rule="hype">hot topic</span>. <span class="redline" data-rule="filler">It is worth noting that</span> our proposed method <span class="redline" data-rule="hedge">may potentially significantly</span> outperform state-of-the-art algorithms, <span class="redline" data-rule="defensive">although we do not claim that it is universally optimal for all problems</span>.',
+          after: 'Large-scale multiobjective optimization remains challenging for evolutionary algorithms <span class="calibrated">as the number of decision variables increases</span>. <span class="calibrated">On the tested problems</span>, the proposed algorithm outperforms the state-of-the-art algorithms included in the comparison.',
+          diagnosis: '<strong>Opening &amp; scope calibrated:</strong> Stripped grand opening clichés, stacked hedging adverbs, and defensive apology; stated the comparison scope positively in one sentence.',
+          tags: ['grand opening removed', 'positive scope', 'LSMOP pack']
+        },
+        audit: {
+          subfield: 'SAEA / Audit Mode',
+          pack: 'claim-and-evidence.md',
+          afterLabel: 'After · Calibrated with Evidence',
+          before: 'The proposed <span class="redline" data-rule="no model">robust</span> and <span class="redline" data-rule="no range">scalable</span> algorithm <span class="redline" data-rule="no test">significantly</span> outperforms <span class="redline" data-rule="universal">all</span> state-of-the-art optimizers and <span class="redline" data-rule="no proof">proves that it is optimal</span> for expensive multiobjective optimization.',
+          after: '<span class="calibrated">On the tested expensive multiobjective problems</span>, the proposed algorithm outperforms the <span class="calibrated">compared baselines in the reported indicator</span>, with statistically significant differences <span class="calibrated">under the stated statistical test</span>.',
+          diagnosis: '<strong>Claim-evidence alignment:</strong> Removed unsupported optimality, universality, robustness, and scalability claims; tied significance strictly to a named indicator and statistical test.',
+          tags: ['claim calibration', 'audit discipline', 'zero overclaiming']
+        },
+        cost: {
+          subfield: 'SAEA',
+          pack: 'expensive-surrogate.md',
+          afterLabel: 'After · EvoWrite Output',
+          before: 'The surrogate-assisted algorithm is <span class="redline" data-rule="unscoped">highly efficient</span> because it converges in <span class="redline" data-rule="wrong unit">only 20 generations</span>.',
+          after: 'The surrogate-assisted algorithm reaches the reported solution quality within the <span class="calibrated">stated budget of exact function evaluations</span>; <span class="calibrated">model-training overhead is reported separately</span>.',
+          diagnosis: '<strong>Cost model enforced:</strong> Separated exact function evaluations (FEs) from generation count and explicitly accounted for surrogate model-training cost.',
+          tags: ['FEs ≠ generations', 'surrogate overhead', 'SAEA pack']
+        },
+        scope: {
+          subfield: 'DMOP',
+          pack: 'dynamic-optimization.md',
+          afterLabel: 'After · EvoWrite Output',
+          before: '<span class="redline" data-rule="defensive">We do not claim that</span> the method applies to <span class="redline" data-rule="negative scope">all dynamic problems</span>.',
+          after: 'The evaluation covers <span class="calibrated">dynamic problems with abrupt changes in the objective landscape</span>.',
+          diagnosis: '<strong>Anti-defensive rewrite:</strong> Replaced a negative disclaimer with a concise, positive specification of the dynamic environment evaluated.',
+          tags: ['anti-defensive', 'positive scope', 'DMOP pack']
+        }
+      };
+
+      function renderCase(key) {
+        var c = casesData[key];
+        document.getElementById('caseSubfieldBefore').textContent = c.subfield;
+        document.getElementById('casePackLoaded').textContent = c.pack;
+        document.getElementById('afterLabel').textContent = c.afterLabel;
+        document.getElementById('beforeText').innerHTML = c.before;
+        document.getElementById('afterText').innerHTML = c.after;
+        document.getElementById('caseDiagnosis').innerHTML = c.diagnosis;
+        document.getElementById('caseTags').innerHTML = c.tags.map(function(t, i){
+          return '<span class="tag ' + (i === 0 ? 'accent' : '') + '">' + t + '</span>';
+        }).join('');
+      }
+      renderCase('metaphor');
+
+      document.querySelectorAll('[data-case]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          document.querySelectorAll('[data-case]').forEach(function(b){ b.classList.remove('active'); });
+          btn.classList.add('active');
+          renderCase(btn.dataset.case);
+        });
+      });
+
+      var toggle = document.getElementById('redlineToggle');
+      var bench = document.getElementById('diffBench');
+      toggle.addEventListener('change', function(){
+        bench.classList.toggle('hide-redlines', !toggle.checked);
+      });
+    })();
+
+    // 4. Interactive 16 + 1 Subfield Explorer
+    (function(){
+      var subfields = [
+        { id:'mmop', cat:'mo', code:'MMOP', name:'Multimodal Multiobjective', path:'references/subfields/multimodal-multiobjective.md', terms:['Equivalent PSs','Decision vs. Objective Space','IGDX','PSP','MMF / IDMP'], focus:'Keeps decision-space diversity strictly distinct from objective-space diversity and prevents conflating MMOP metrics (IGDX, PSP) with single-objective niching metrics.' },
+        { id:'cmop', cat:'mo', code:'CMOP', name:'Constrained Multiobjective', path:'references/subfields/constrained-multiobjective.md', terms:['CPF / UPF','CDP','Infeasible Barriers','Feasible Rate','MW / LIR-CMOP / DAS-CMOP'], focus:'Preserves exact distinctions between constrained Pareto front (CPF) and unconstrained PF (UPF), constraint violation handling, and feasibility rates.' },
+        { id:'maop', cat:'mo', code:'MaOP', name:'Many-Objective Optimization', path:'references/subfields/many-objective.md', terms:['Loss of Selection Pressure','Dominance Resistance','Reference Vectors','SDE','DTLZ / WFG / MaF'], focus:'Uses accurate >3-objective terminology for dominance-resistant solutions, decomposition reference vectors, and shift-based density estimation.' },
+        { id:'mop', cat:'mo', code:'MOP / EMO', name:'Multiobjective Core', path:'references/subfields/multiobjective-core.md', terms:['Pareto Dominance','PS vs. PF','NSGA-II / MOEA/D','HV / IGD+','Reference Point Normalization'], focus:'Enforces clean spatial boundaries between Pareto optimal set (PS) and front (PF), hypervolume reference-point reporting, and normalization clarity.' },
+        { id:'saea', cat:'scale', code:'SAEA', name:'Expensive / Surrogate-Assisted', path:'references/subfields/expensive-surrogate.md', terms:['Exact FEs','Surrogate Overhead','Kriging / RBF','EI / LCB','Offline Data Leakage'], focus:'Strictly separates exact function evaluations from generations and surrogate model-training cost, and checks online vs. offline data-driven boundaries.' },
+        { id:'lsgo', cat:'scale', code:'LSGO / LSMOP', name:'Large-Scale & Sparse', path:'references/subfields/large-scale-sparse.md', terms:['Variable Grouping (DG/DVA)','Cooperative Coevolution','Grouping FEs','Binary-Real Sparse Encoding'], focus:'Ensures variable-grouping evaluations are counted inside the total FE budget and grounds dimensionality challenges in actual interaction or sparsity structure.' },
+        { id:'dop', cat:'scale', code:'DOP / DMOP', name:'Dynamic Optimization', path:'references/subfields/dynamic-optimization.md', terms:['Change Detection','Severity / Frequency (nt, τt)','Tracking Ability','MIGD / MHV','MPB / DF'], focus:'Separates environment change detection from response mechanisms and states change severity/frequency parameters cleanly instead of vague adaptability claims.' },
+        { id:'bop', cat:'scale', code:'BOP / ROOT', name:'Bilevel, Noisy & Robust', path:'references/subfields/bilevel-uncertain-robust.md', terms:['UL-FEs vs. LL-FEs','Lower-Level Optimality','Explicit Perturbation Model','Noise Assumptions'], focus:'Requires separate reporting of upper- and lower-level evaluation budgets and ties any robustness claim to an explicit perturbation or noise distribution.' },
+        { id:'cop', cat:'const', code:'COP', name:'Constrained Single-Objective', path:'references/subfields/constrained-single-objective.md', terms:['Equality Tolerance δ','Feasibility Rules','Stochastic Ranking','Feasible Rate','CEC Constrained'], focus:'Keeps equality-constraint relaxation tolerance δ, penalty/repair mechanics, and feasible-run statistics explicit and unambiguous.' },
+        { id:'mmo', cat:'const', code:'MMO', name:'Multimodal & Niching', path:'references/subfields/multimodal-niching.md', terms:['Niching','Speciation','Fitness Sharing','Accuracy Level ε','Peak Ratio (PR) / SR'], focus:'Reports peak ratio and success rate strictly relative to stated accuracy level ε and avoids blurring single-objective niching with MMOP.' },
+        { id:'emto', cat:'const', code:'EMTO / ETO', name:'Multitasking & Transfer', path:'references/subfields/multitask-transfer.md', terms:['Unified Search Space','Skill Factor','rmp','Negative Transfer','Per-Task FE Fairness'], focus:'Verifies fair per-task FE accounting against single-task baselines and frames positive vs. negative knowledge transfer without anthropomorphism.' },
+        { id:'de', cat:'const', code:'DE / PSO / ES', name:'Continuous Black-Box', path:'references/subfields/continuous-de-pso-es.md', terms:['DE Trial Vector','SHADE / L-SHADE','CMA-ES Invariance','Local-Search FE Accounting'], focus:'Uses exact operator vocabulary (mutant vs. trial vector, velocity clamp, covariance adaptation) and accounts for embedded local-search FEs.' },
+        { id:'comb', cat:'other', code:'COMB', name:'Combinatorial & Scheduling', path:'references/subfields/combinatorial-scheduling-routing.md', terms:['Permutation Legality','2-opt / Critical-Path LS','BKS Gap','Same-Hardware Wall-Clock'], focus:'Maintains exact feasibility/repair statements for discrete encodings and enforces same-hardware fairness for wall-clock comparisons against BKS.' },
+        { id:'gp', cat:'other', code:'GP / GPHH', name:'Genetic Programming & HH', path:'references/subfields/genetic-programming-hyperheuristics.md', terms:['Function / Terminal Sets','Code Bloat','Held-Out Generalization','Dispatching Rules'], focus:'Separates training vs. unseen test performance, program-size control (bloat), and interpretable dispatching-rule evaluations.' },
+        { id:'eml', cat:'other', code:'EML / NAS', name:'Evolutionary ML & QD', path:'references/subfields/evolutionary-ml-neuroevolution.md', terms:['Train / Val / Test Split','GPU Days','Params / FLOPs','k-Fold CV','QD-Score'], focus:'Checks strict train/validation/test isolation, architecture search cost in GPU days, model complexity metrics, and quality-diversity reporting.' },
+        { id:'theory', cat:'other', code:'THEORY', name:'EC Theory & Runtime', path:'references/subfields/theory-runtime-analysis.md', terms:['Expected First Hitting Time','Drift Analysis','Markov Chain','Convergence Modes','Theorem Assumptions'], focus:'Keeps asymptotic bounds, probability/almost-sure convergence modes, and theorem hypotheses visible—never describing empirical runs as proofs.' },
+        { id:'core', cat:'other', code:'FALLBACK', name:'General EC (Core Fallback)', path:'references/core/general-ec.md', terms:['Core EC Vocabulary','Notation Consistency','Statistical Tests','Engineering / Robotics EC'], focus:'Automatically activated whenever a manuscript spans broad or interdisciplinary EC outside a single specialized subfield pack.', fallback:true }
+      ];
+
+      var grid = document.getElementById('subfieldGrid');
+      var activeId = 'mmop';
+      var activeCat = 'all';
+
+      function showInspector(sf, idx) {
+        document.getElementById('insCode').textContent = sf.code + ' · ' + (sf.fallback ? 'CORE FALLBACK' : 'SUBFIELD PACK ' + String(idx + 1).padStart(2, '0'));
+        document.getElementById('insTitle').textContent = sf.name;
+        document.getElementById('insPath').textContent = sf.path;
+        document.getElementById('insTerms').innerHTML = sf.terms.map(function(t){ return '<span class="tag accent">' + t + '</span>'; }).join('');
+        document.getElementById('insFocus').textContent = sf.focus;
+      }
+
+      function renderGrid() {
+        var visible = subfields.filter(function(sf){ return activeCat === 'all' || sf.cat === activeCat; });
+        if (!visible.some(function(sf){ return sf.id === activeId; })) activeId = visible[0].id;
+        grid.innerHTML = visible.map(function(sf){
+          var cls = 'sf-chip' + (sf.id === activeId ? ' active' : '') + (sf.fallback ? ' fallback' : '');
+          return '<button type="button" class="' + cls + '" data-sfid="' + sf.id + '"><span class="sf-code">' + sf.code + '</span><span class="sf-name">' + sf.name + '</span></button>';
+        }).join('');
+
+        grid.querySelectorAll('.sf-chip').forEach(function(chip){
+          chip.addEventListener('click', function(){
+            activeId = chip.dataset.sfid;
+            renderGrid();
+          });
+        });
+
+        var currentIdx = subfields.findIndex(function(sf){ return sf.id === activeId; });
+        showInspector(subfields[currentIdx], currentIdx);
+      }
+
+      document.querySelectorAll('[data-sfcat]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          document.querySelectorAll('[data-sfcat]').forEach(function(b){ b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeCat = btn.dataset.sfcat;
+          renderGrid();
+        });
+      });
+
+      renderGrid();
+    })();
+
+    // 5. Install Terminal Tabs
+    (function(){
+      var instData = {
+        skills: {
+          cmd: 'npx skills add Wenhua-Li/evo-writing-skill',
+          note: 'Recommended universal installer via <code>agentskills.io</code>. Supports Claude Code (<code>~/.claude/skills/evo-write</code>) and Codex / Kimi Code (<code>~/.agents/skills/evo-write</code>).'
+        },
+        bash: {
+          cmd: 'curl -fsSL https://raw.githubusercontent.com/Wenhua-Li/evo-writing-skill/main/install.sh | bash',
+          note: 'Useful flags: <code>--agent claude</code>, <code>--agent codex</code>, <code>--agent kimi</code>, <code>--ref v1.0.0</code>, <code>--force</code>, <code>--doctor</code>.'
+        },
+        ps: {
+          cmd: 'iwr https://raw.githubusercontent.com/Wenhua-Li/evo-writing-skill/main/install.ps1 | iex',
+          note: 'Native Windows PowerShell installer. Verify afterward with <code>.\\install.ps1 -Doctor -Dest "$HOME\\.agents\\skills"</code>.'
+        },
+        doctor: {
+          cmd: './install.sh --doctor --dest ~/.agents/skills',
+          note: 'Verifies that <code>SKILL.md</code> and all 16 subfield + 4 core references match <code>install-manifest.txt</code>.'
+        }
+      };
+
+      var cmdEl = document.getElementById('installCmd');
+      var noteEl = document.getElementById('installNote');
+      var copyBtn = document.getElementById('installCopyBtn');
+
+      document.querySelectorAll('[data-inst]').forEach(function(tab){
+        tab.addEventListener('click', function(){
+          document.querySelectorAll('[data-inst]').forEach(function(t){ t.classList.remove('active'); });
+          tab.classList.add('active');
+          var d = instData[tab.dataset.inst];
+          cmdEl.textContent = d.cmd;
+          noteEl.innerHTML = d.note;
+          copyBtn.dataset.copy = d.cmd;
+        });
+      });
+    })();
+
+    // 6. Universal Copy Handler
+    document.querySelectorAll('[data-copy]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var text = btn.dataset.copy;
+        var orig = btn.textContent;
+        navigator.clipboard.writeText(text).then(function(){
+          btn.textContent = 'Copied ✓';
+          btn.classList.add('copied');
+          setTimeout(function(){ btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
+        });
+      });
+    });
   </script>
 </body>
 </html>
